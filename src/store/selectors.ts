@@ -87,12 +87,12 @@ export function useDailyScore(date?: string) {
   const index = useActivityIndex();
   const wk = useWeekStartsOn();
   const today = useToday();
-  const streak = useStreak();
+  const { current: currentStreak } = useStreak();
   const settings = useForgeStore((s) => s.settings);
   const day = date ?? today;
   return useMemo(
-    () => computeDailyScore(habits, day, index, streak.current, wk, xpTableFromSettings(settings)),
-    [habits, day, index, streak.current, wk, settings],
+    () => computeDailyScore(habits, day, index, currentStreak, wk, xpTableFromSettings(settings)),
+    [habits, day, index, currentStreak, wk, settings],
   );
 }
 
@@ -136,10 +136,10 @@ export function useAttributes() {
   const index = useActivityIndex();
   const wk = useWeekStartsOn();
   const today = useToday();
-  const streak = useStreak();
+  const { current: currentStreak } = useStreak();
   return useMemo(
-    () => computeAttributes(habits, index, today, streak.current, wk),
-    [habits, index, today, streak.current, wk],
+    () => computeAttributes(habits, index, today, currentStreak, wk),
+    [habits, index, today, currentStreak, wk],
   );
 }
 

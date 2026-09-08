@@ -17,12 +17,12 @@ describe('boss', () => {
     expect(BOSSES).toHaveLength(5);
   });
 
-  it('scales HP to ~85% of weekly XP potential with a floor', () => {
+  it('scales HP to ~65% of weekly XP potential with a floor', () => {
     const h = habit({ id: 'a', difficulty: 'medium' }); // 20 XP × 7 = 140 → floor
     expect(bossHP([h], '2026-09-07', index([]))).toBe(300);
     const big = [habit({ id: 'x', difficulty: 'epic' }), habit({ id: 'y', difficulty: 'hard' })];
-    // (75 + 40) × 7 = 805 × 0.85 = 684 → 680
-    expect(bossHP(big, '2026-09-07', index([]))).toBe(680);
+    // (75 + 40) × 7 = 805 × 0.65 = 523 → 520
+    expect(bossHP(big, '2026-09-07', index([]))).toBe(520);
   });
 
   it('doubles damage for the boss weakness', () => {
@@ -36,7 +36,7 @@ describe('boss', () => {
     const h = habit({ id: 'a', difficulty: 'epic', categoryId: 'learning' });
     const c = [completion('a', '2026-09-07', 75), completion('a', TODAY, 75)];
     const p = computeBossProgress([h], TODAY, index(c));
-    expect(p.hp).toBe(Math.max(300, Math.round((75 * 7 * 0.85) / 10) * 10));
+    expect(p.hp).toBe(Math.max(300, Math.round((75 * 7 * 0.65) / 10) * 10));
     expect(p.damage).toBeGreaterThanOrEqual(150);
     expect(p.remaining).toBe(p.hp - p.damage);
     expect(p.daysLeft).toBe(5);

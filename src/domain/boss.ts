@@ -73,6 +73,7 @@ export const BOSSES: BossDefinition[] = [
 export const BOSS_WEAKNESS_MULTIPLIER = 2;
 export const BOSS_BASE_REWARD_XP = 250;
 export const BOSS_MIN_HP = 300;
+export const BOSS_HP_RATIO = 0.65;
 
 /** Deterministic boss for a week. */
 export function bossForWeek(weekKey: WeekKey): BossDefinition {
@@ -84,8 +85,9 @@ export function bossForWeek(weekKey: WeekKey): BossDefinition {
 }
 
 /**
- * Boss HP scales to ~85% of the XP the user *could* earn in the week, so a
- * consistent week wins and a perfect week wins comfortably.
+ * Boss HP scales to ~65% of the XP the user *could* earn in the week: a
+ * consistent (70%+) week wins, weakness bonuses make a decent week winnable,
+ * and a perfect week wins comfortably.
  */
 export function bossHP(
   habits: readonly Habit[],
@@ -101,7 +103,7 @@ export function bossHP(
       potential += xpForHabit(h, xpTable);
     }
   }
-  return Math.max(BOSS_MIN_HP, Math.round((potential * 0.85) / 10) * 10);
+  return Math.max(BOSS_MIN_HP, Math.round((potential * BOSS_HP_RATIO) / 10) * 10);
 }
 
 export function bossDamageFor(
