@@ -15,7 +15,11 @@ import type {
   WeeklyReview,
   XPTransaction,
 } from '@/domain';
-import { DEFAULT_CATEGORIES, DEFAULT_SHIELDS, DEFAULT_XP_TABLE } from '@/domain';
+import {
+  DEFAULT_CATEGORIES,
+  DEFAULT_SHIELDS,
+  DEFAULT_XP_TABLE,
+} from '@/domain';
 
 export const SCHEMA_VERSION = 1;
 
@@ -85,6 +89,10 @@ export function migrate(persisted: unknown, version: number): ForgeData {
     ...data.settings,
     xpTable: { ...DEFAULT_XP_TABLE, ...(data.settings?.xpTable ?? {}) },
   };
-  data.shields = { ...DEFAULT_SHIELDS, ...data.shields, used: data.shields?.used ?? [] };
+  data.shields = {
+    ...DEFAULT_SHIELDS,
+    ...data.shields,
+    used: data.shields?.used ?? [],
+  };
   return data;
 }

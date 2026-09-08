@@ -35,7 +35,10 @@ export default function TodayPage() {
   const items = useTodayHabits(date);
   const habits = useActiveHabits();
   const allHabits = useForgeStore((s) => s.habits);
-  const archived = useMemo(() => allHabits.filter((h) => h.archived), [allHabits]);
+  const archived = useMemo(
+    () => allHabits.filter((h) => h.archived),
+    [allHabits],
+  );
   const { complete, uncomplete } = useCompleteHabit();
 
   // Deep links: /today?new=1 or /today?edit=<id> — derived, not synced into state.
@@ -65,7 +68,19 @@ export default function TodayPage() {
     <div className="flex flex-col gap-6">
       <PageHeader
         eyebrow={relativeDay(date, today)}
-        title={view === 'today' ? (items.length ? <span className="tnum">{done} / {items.length} complete</span> : 'Today') : 'All habits'}
+        title={
+          view === 'today' ? (
+            items.length ? (
+              <span className="tnum">
+                {done} / {items.length} complete
+              </span>
+            ) : (
+              'Today'
+            )
+          ) : (
+            'All habits'
+          )
+        }
         description={
           view === 'today'
             ? isToday
@@ -75,7 +90,11 @@ export default function TodayPage() {
         }
         action={
           <>
-            <div className="flex rounded-full bg-surface p-0.5 hairline" role="tablist" aria-label="View">
+            <div
+              className="bg-surface hairline flex rounded-full p-0.5"
+              role="tablist"
+              aria-label="View"
+            >
               {(['today', 'all'] as const).map((v) => (
                 <button
                   key={v}
@@ -85,7 +104,9 @@ export default function TodayPage() {
                   onClick={() => setView(v)}
                   className={cn(
                     'rounded-full px-3 py-1.5 text-xs font-medium transition-colors',
-                    view === v ? 'bg-surface-3 text-fg' : 'text-subtle hover:text-fg',
+                    view === v
+                      ? 'bg-surface-3 text-fg'
+                      : 'text-subtle hover:text-fg',
                   )}
                 >
                   {v === 'today' ? 'Day' : 'All'}
@@ -104,10 +125,21 @@ export default function TodayPage() {
         <>
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-1">
-              <Button variant="ghost" size="icon-sm" aria-label="Previous day" onClick={() => setDate(addDays(date, -1))}>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label="Previous day"
+                onClick={() => setDate(addDays(date, -1))}
+              >
                 <ChevronLeft />
               </Button>
-              <Button variant="ghost" size="icon-sm" aria-label="Next day" disabled={!canGoForward} onClick={() => setDate(addDays(date, 1))}>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label="Next day"
+                disabled={!canGoForward}
+                onClick={() => setDate(addDays(date, 1))}
+              >
                 <ChevronRight />
               </Button>
               {!isToday ? (
@@ -117,7 +149,11 @@ export default function TodayPage() {
               ) : null}
             </div>
             {items.length > 0 ? (
-              <SegmentedProgress total={items.length} filled={done} className="w-40 max-w-[40%]" />
+              <SegmentedProgress
+                total={items.length}
+                filled={done}
+                className="w-40 max-w-[40%]"
+              />
             ) : null}
           </div>
 
@@ -148,7 +184,8 @@ export default function TodayPage() {
                 return (
                   <section key={g.key} aria-labelledby={`group-${g.key}`}>
                     <h2 id={`group-${g.key}`} className="eyebrow mb-2">
-                      {g.label} · {group.filter((t) => t.completion).length}/{group.length}
+                      {g.label} · {group.filter((t) => t.completion).length}/
+                      {group.length}
                     </h2>
                     <ul className="flex flex-col gap-2">
                       {group.map((t) => (
@@ -197,14 +234,16 @@ export default function TodayPage() {
                     type="button"
                     onClick={() => openEditor(h)}
                     style={accentStyle(h.accent)}
-                    className="card-surface flex w-full items-center gap-3 rounded-lg p-3 text-left transition-colors hover:bg-surface-2"
+                    className="card-surface hover:bg-surface-2 flex w-full items-center gap-3 rounded-lg p-3 text-left transition-colors"
                   >
                     <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-(--accent)/15 text-(--accent) [&_svg]:size-[18px]">
                       <Icon name={h.icon} />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-semibold">{h.name}</span>
-                      <span className="block truncate text-2xs text-subtle">
+                      <span className="block truncate text-sm font-semibold">
+                        {h.name}
+                      </span>
+                      <span className="text-2xs text-subtle block truncate">
                         {describeFrequency(h.frequency)} · {h.timeOfDay}
                       </span>
                     </span>
@@ -226,12 +265,16 @@ export default function TodayPage() {
                       onClick={() => openEditor(h)}
                       className="card-surface flex w-full items-center gap-3 rounded-lg p-3 text-left opacity-60 transition-opacity hover:opacity-100"
                     >
-                      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface-3 text-subtle [&_svg]:size-[18px]">
+                      <span className="bg-surface-3 text-subtle flex size-10 shrink-0 items-center justify-center rounded-full [&_svg]:size-[18px]">
                         <Icon name={h.icon} />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-semibold">{h.name}</span>
-                        <span className="block text-2xs text-subtle">Tap to restore</span>
+                        <span className="block truncate text-sm font-semibold">
+                          {h.name}
+                        </span>
+                        <span className="text-2xs text-subtle block">
+                          Tap to restore
+                        </span>
                       </span>
                     </button>
                   </li>
@@ -242,7 +285,11 @@ export default function TodayPage() {
         </div>
       )}
 
-      <HabitEditor open={open} onOpenChange={onEditorOpenChange} habit={editingHabit} />
+      <HabitEditor
+        open={open}
+        onOpenChange={onEditorOpenChange}
+        habit={editingHabit}
+      />
     </div>
   );
 }

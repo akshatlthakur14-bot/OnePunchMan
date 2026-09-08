@@ -14,7 +14,14 @@ export interface ProgressProps {
 
 const heights = { xs: 'h-1', sm: 'h-1.5', md: 'h-2', lg: 'h-3' } as const;
 
-export function Progress({ value, className, color, size = 'md', label, glow }: ProgressProps) {
+export function Progress({
+  value,
+  className,
+  color,
+  size = 'md',
+  label,
+  glow,
+}: ProgressProps) {
   const reduce = useReducedMotion();
   const pct = Math.max(0, Math.min(1, Number.isFinite(value) ? value : 0));
   return (
@@ -24,17 +31,27 @@ export function Progress({ value, className, color, size = 'md', label, glow }: 
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(pct * 100)}
-      className={cn('w-full overflow-hidden rounded-full bg-surface-3/80', heights[size], className)}
+      className={cn(
+        'bg-surface-3/80 w-full overflow-hidden rounded-full',
+        heights[size],
+        className,
+      )}
     >
       <motion.div
         className="h-full rounded-full"
         style={{
           background: color ?? 'var(--accent, var(--ember))',
-          boxShadow: glow ? `0 0 12px ${color ?? 'var(--accent, var(--ember))'}` : undefined,
+          boxShadow: glow
+            ? `0 0 12px ${color ?? 'var(--accent, var(--ember))'}`
+            : undefined,
         }}
         initial={false}
         animate={{ width: `${pct * 100}%` }}
-        transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 120, damping: 20 }}
+        transition={
+          reduce
+            ? { duration: 0 }
+            : { type: 'spring', stiffness: 120, damping: 20 }
+        }
       />
     </div>
   );
@@ -61,7 +78,10 @@ export function SegmentedProgress({
           key={i}
           className="h-1.5 flex-1 rounded-full transition-colors duration-300"
           style={{
-            background: i < filled ? (color ?? 'var(--accent, var(--ember))') : 'var(--surface-3)',
+            background:
+              i < filled
+                ? (color ?? 'var(--accent, var(--ember))')
+                : 'var(--surface-3)',
           }}
         />
       ))}

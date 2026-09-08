@@ -25,13 +25,15 @@ export function EmptyState({
       )}
     >
       {icon ? (
-        <div className="mb-4 flex size-14 items-center justify-center rounded-full bg-ember/10 text-ember [&_svg]:size-6">
+        <div className="bg-ember/10 text-ember mb-4 flex size-14 items-center justify-center rounded-full [&_svg]:size-6">
           {icon}
         </div>
       ) : null}
       <h3 className="text-base font-semibold tracking-tight">{title}</h3>
       {description ? (
-        <p className="mt-1.5 max-w-sm text-sm text-balance text-muted">{description}</p>
+        <p className="text-muted mt-1.5 max-w-sm text-sm text-balance">
+          {description}
+        </p>
       ) : null}
       {action ? <div className="mt-5">{action}</div> : null}
     </div>

@@ -1,7 +1,12 @@
 import { useEffect } from 'react';
 import { useForgeStore } from '@/store/useForgeStore';
 import { useToday } from './useToday';
-import { useActivityIndex, useBoss, useQuests, useStreak } from '@/store/selectors';
+import {
+  useActivityIndex,
+  useBoss,
+  useQuests,
+  useStreak,
+} from '@/store/selectors';
 import { generateNotifications } from '@/domain';
 
 /**
@@ -39,5 +44,15 @@ export function useReconcile() {
       weekStartsOn,
     });
     if (items.length) pushNotifications(items);
-  }, [user, habits, index, streak, boss, quests, today, weekStartsOn, pushNotifications]);
+  }, [
+    user,
+    habits,
+    index,
+    streak,
+    boss,
+    quests,
+    today,
+    weekStartsOn,
+    pushNotifications,
+  ]);
 }

@@ -32,7 +32,9 @@ test.describe('habits', () => {
     await expect(page.getByRole('alert')).toHaveText('Set a target amount.');
   });
 
-  test('completing a habit awards XP, updates the score and can be undone', async ({ page }) => {
+  test('completing a habit awards XP, updates the score and can be undone', async ({
+    page,
+  }) => {
     await seed(page, { days: 20, todayCompleted: 'none' });
     await page.goto('/today');
 
@@ -40,7 +42,9 @@ test.describe('habits', () => {
     await expect(row).toHaveAttribute('data-completed', 'false');
     await row.getByRole('button', { name: 'Complete Meditate' }).click();
     await expect(row).toHaveAttribute('data-completed', 'true');
-    await expect(row.getByRole('button', { name: 'Undo Meditate' })).toBeVisible();
+    await expect(
+      row.getByRole('button', { name: 'Undo Meditate' }),
+    ).toBeVisible();
 
     // Score and header streak reflect the completion.
     await page.goto('/');
@@ -50,8 +54,14 @@ test.describe('habits', () => {
     expect(before).toBeGreaterThan(0);
 
     // Undo from Home.
-    await page.locator('[data-habit-name="Meditate"]').getByRole('button', { name: 'Undo Meditate' }).click();
-    await expect(page.locator('[data-habit-name="Meditate"]')).toHaveAttribute('data-completed', 'false');
+    await page
+      .locator('[data-habit-name="Meditate"]')
+      .getByRole('button', { name: 'Undo Meditate' })
+      .click();
+    await expect(page.locator('[data-habit-name="Meditate"]')).toHaveAttribute(
+      'data-completed',
+      'false',
+    );
     await expect(score).not.toHaveText(String(before));
   });
 
@@ -62,6 +72,9 @@ test.describe('habits', () => {
     await expect(page.getByText('30:00')).toBeVisible();
     await page.getByTestId('focus-complete').click();
     await expect(page).toHaveURL(/\/today$/);
-    await expect(page.locator('[data-habit-name="Read"]')).toHaveAttribute('data-completed', 'true');
+    await expect(page.locator('[data-habit-name="Read"]')).toHaveAttribute(
+      'data-completed',
+      'true',
+    );
   });
 });

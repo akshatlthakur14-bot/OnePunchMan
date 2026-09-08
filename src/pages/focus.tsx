@@ -54,7 +54,8 @@ function FocusSession({ habit }: { habit: Habit }) {
     [habit.id, completions, today],
   );
 
-  const totalSeconds = habit.type === 'duration' ? (habit.target ?? 10) * 60 : 0;
+  const totalSeconds =
+    habit.type === 'duration' ? (habit.target ?? 10) * 60 : 0;
   const [remaining, setRemaining] = useState(totalSeconds);
   const [running, setRunning] = useState(false);
   const [count, setCount] = useState(0);
@@ -82,7 +83,10 @@ function FocusSession({ habit }: { habit: Habit }) {
     if (!running) return;
     if (endRef.current === null) endRef.current = Date.now() + remaining * 1000;
     const id = setInterval(() => {
-      const left = Math.max(0, Math.round((endRef.current! - Date.now()) / 1000));
+      const left = Math.max(
+        0,
+        Math.round((endRef.current! - Date.now()) / 1000),
+      );
       setRemaining(left);
       if (left === 0) {
         setRunning(false);
@@ -119,7 +123,8 @@ function FocusSession({ habit }: { habit: Habit }) {
       origin: { x: window.innerWidth / 2, y: window.innerHeight / 2 - 40 },
     });
     setDone(true);
-    const celebrated = result?.levelUp || result?.streakMilestone || result?.bossDefeatedNow;
+    const celebrated =
+      result?.levelUp || result?.streakMilestone || result?.bossDefeatedNow;
     setTimeout(() => navigate('/today'), celebrated ? 2600 : 900);
   };
 
@@ -138,7 +143,12 @@ function FocusSession({ habit }: { habit: Habit }) {
     >
       <header className="flex w-full max-w-md items-center justify-between">
         <div className="eyebrow">Forge mode</div>
-        <Button variant="ghost" size="icon-sm" aria-label="Exit focus mode" onClick={() => navigate(-1)}>
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          aria-label="Exit focus mode"
+          onClick={() => navigate(-1)}
+        >
           <X />
         </Button>
       </header>
@@ -148,31 +158,59 @@ function FocusSession({ habit }: { habit: Habit }) {
           <span className="flex size-12 items-center justify-center rounded-full bg-(--accent)/15 text-(--accent) [&_svg]:size-5">
             <Icon name={habit.icon} />
           </span>
-          <h1 className="text-2xl font-semibold tracking-tight">{habit.name}</h1>
-          {habit.description ? <p className="max-w-xs text-sm text-muted">{habit.description}</p> : null}
+          <h1 className="text-2xl font-semibold tracking-tight">
+            {habit.name}
+          </h1>
+          {habit.description ? (
+            <p className="text-muted max-w-xs text-sm">{habit.description}</p>
+          ) : null}
         </div>
 
         {alreadyDone && !done ? (
-          <p className="rounded-full bg-mint/15 px-3 py-1 text-xs font-semibold text-mint">Already completed today</p>
+          <p className="bg-mint/15 text-mint rounded-full px-3 py-1 text-xs font-semibold">
+            Already completed today
+          </p>
         ) : null}
 
         {habit.type === 'duration' ? (
           <div className="flex flex-col items-center gap-6">
-            <Ring value={timerProgress} size={240} stroke={10} label="Timer progress">
+            <Ring
+              value={timerProgress}
+              size={240}
+              stroke={10}
+              label="Timer progress"
+            >
               <div>
-                <div className="display text-6xl tnum" aria-live="polite">
+                <div className="display tnum text-6xl" aria-live="polite">
                   {fmt(remaining)}
                 </div>
-                <div className="mt-1 text-xs text-subtle">of {formatMinutes(habit.target ?? 0)}</div>
+                <div className="text-subtle mt-1 text-xs">
+                  of {formatMinutes(habit.target ?? 0)}
+                </div>
               </div>
             </Ring>
             <div className="flex items-center gap-3">
-              <Button variant="secondary" size="icon" aria-label="Reset timer" onClick={reset}>
+              <Button
+                variant="secondary"
+                size="icon"
+                aria-label="Reset timer"
+                onClick={reset}
+              >
                 <RotateCcw />
               </Button>
-              <Button size="lg" className="w-40" onClick={toggle} disabled={remaining === 0} aria-label={running ? 'Pause' : 'Start'}>
+              <Button
+                size="lg"
+                className="w-40"
+                onClick={toggle}
+                disabled={remaining === 0}
+                aria-label={running ? 'Pause' : 'Start'}
+              >
                 {running ? <Pause /> : <Play />}
-                {running ? 'Pause' : remaining === totalSeconds ? 'Start' : 'Resume'}
+                {running
+                  ? 'Pause'
+                  : remaining === totalSeconds
+                    ? 'Start'
+                    : 'Resume'}
               </Button>
             </div>
           </div>
@@ -180,36 +218,58 @@ function FocusSession({ habit }: { habit: Habit }) {
           <div className="flex flex-col items-center gap-6">
             <Ring value={countProgress} size={240} stroke={10} label="Progress">
               <div>
-                <div className="display text-6xl tnum" aria-live="polite">
+                <div className="display tnum text-6xl" aria-live="polite">
                   {count}
                 </div>
-                <div className="mt-1 text-xs text-subtle">
+                <div className="text-subtle mt-1 text-xs">
                   of {target} {habit.unit}
                 </div>
               </div>
             </Ring>
             <div className="flex items-center gap-3">
-              <Button variant="secondary" size="icon" aria-label="Decrease" onClick={() => setCount((c) => Math.max(0, c - 1))}>
+              <Button
+                variant="secondary"
+                size="icon"
+                aria-label="Decrease"
+                onClick={() => setCount((c) => Math.max(0, c - 1))}
+              >
                 <Minus />
               </Button>
-              <Button variant="secondary" size="lg" className="w-28" onClick={() => setCount((c) => c + 1)} aria-label="Increase">
+              <Button
+                variant="secondary"
+                size="lg"
+                className="w-28"
+                onClick={() => setCount((c) => c + 1)}
+                aria-label="Increase"
+              >
                 <Plus /> Log 1
               </Button>
-              <Button variant="secondary" size="icon" aria-label="Set to target" onClick={() => setCount(target)}>
+              <Button
+                variant="secondary"
+                size="icon"
+                aria-label="Set to target"
+                onClick={() => setCount(target)}
+              >
                 <Check />
               </Button>
             </div>
           </div>
         ) : (
-          <div className="text-sm text-muted">One tap when it's done.</div>
+          <div className="text-muted text-sm">One tap when it's done.</div>
         )}
       </main>
 
       <footer className="w-full max-w-md">
-        <motion.div initial={false} animate={done ? { scale: reduce ? 1 : 1.02 } : { scale: 1 }}>
+        <motion.div
+          initial={false}
+          animate={done ? { scale: reduce ? 1 : 1.02 } : { scale: 1 }}
+        >
           <Button
             size="lg"
-            className={cn('h-14 w-full text-base', done && 'bg-mint text-[oklch(0.15_0.02_165)]')}
+            className={cn(
+              'h-14 w-full text-base',
+              done && 'bg-mint text-[oklch(0.15_0.02_165)]',
+            )}
             onClick={finish}
             disabled={done || alreadyDone}
             data-testid="focus-complete"
@@ -218,8 +278,9 @@ function FocusSession({ habit }: { habit: Habit }) {
             {done ? 'Forged' : 'Complete'}
           </Button>
         </motion.div>
-        <p className="mt-3 text-center text-2xs text-faint">
-          Esc to exit{habit.type === 'duration' ? ' · Space to start/pause' : ''}
+        <p className="text-2xs text-faint mt-3 text-center">
+          Esc to exit
+          {habit.type === 'duration' ? ' · Space to start/pause' : ''}
         </p>
       </footer>
     </div>

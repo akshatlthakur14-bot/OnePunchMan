@@ -87,7 +87,10 @@ function render(size, { maskable }) {
   const c = size / 2;
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
-      let r = 0, g = 0, b = 0, a = 0;
+      let r = 0,
+        g = 0,
+        b = 0,
+        a = 0;
       for (let sy = 0; sy < SS; sy++) {
         for (let sx = 0; sx < SS; sx++) {
           const px = x + (sx + 0.5) / SS;
@@ -95,7 +98,10 @@ function render(size, { maskable }) {
           const d = sdRoundRect(px, py, c, c, half, half, radius);
           let cr, cg, cb, ca;
           if (d <= 0) {
-            const t = ((px - (c - half)) / (2 * half) + (py - (c - half)) / (2 * half)) / 2;
+            const t =
+              ((px - (c - half)) / (2 * half) +
+                (py - (c - half)) / (2 * half)) /
+              2;
             // design-grid coordinates (0..32) inside the tile
             const gx = ((px - (c - half)) / (2 * half)) * 32;
             const gy = ((py - (c - half)) / (2 * half)) * 32;
@@ -114,7 +120,10 @@ function render(size, { maskable }) {
             cr = cg = cb = 0;
             ca = 0;
           }
-          r += cr; g += cg; b += cb; a += ca;
+          r += cr;
+          g += cg;
+          b += cb;
+          a += ca;
         }
       }
       const n = SS * SS;
@@ -131,5 +140,8 @@ function render(size, { maskable }) {
 mkdirSync('public/icons', { recursive: true });
 writeFileSync('public/icons/icon-192.png', render(192, { maskable: false }));
 writeFileSync('public/icons/icon-512.png', render(512, { maskable: false }));
-writeFileSync('public/icons/icon-maskable-512.png', render(512, { maskable: true }));
+writeFileSync(
+  'public/icons/icon-maskable-512.png',
+  render(512, { maskable: true }),
+);
 console.log('icons written to public/icons');

@@ -44,12 +44,95 @@ export interface SeedOptions {
 }
 
 const HABITS = [
-  { id: 'h_workout', name: 'Workout', icon: 'Dumbbell', categoryId: 'fitness', accent: 'ember', difficulty: 'hard', type: 'duration', target: 45, unit: 'min', timeOfDay: 'morning', attribute: 'fitness', frequency: { kind: 'perWeek', times: 5 }, rate: 0.85 },
-  { id: 'h_read', name: 'Read', icon: 'BookOpen', categoryId: 'learning', accent: 'sky', difficulty: 'medium', type: 'duration', target: 30, unit: 'min', timeOfDay: 'evening', attribute: 'learning', frequency: { kind: 'daily' }, rate: 0.6 },
-  { id: 'h_meditate', name: 'Meditate', icon: 'Brain', categoryId: 'mind', accent: 'violet', difficulty: 'easy', type: 'duration', target: 10, unit: 'min', timeOfDay: 'morning', attribute: 'focus', frequency: { kind: 'daily' }, rate: 0.9 },
-  { id: 'h_run', name: 'Run 5 km', icon: 'Footprints', categoryId: 'fitness', accent: 'ember', difficulty: 'hard', type: 'quantity', target: 5, unit: 'km', timeOfDay: 'morning', attribute: 'fitness', frequency: { kind: 'perWeek', times: 3 }, rate: 0.7 },
-  { id: 'h_sleep', name: 'Sleep before 11 PM', icon: 'Moon', categoryId: 'recovery', accent: 'slate', difficulty: 'medium', type: 'time', timeTarget: '23:00', timeOfDay: 'evening', attribute: 'recovery', frequency: { kind: 'daily' }, rate: 0.75 },
-  { id: 'h_deepwork', name: 'Deep work block', icon: 'Crosshair', categoryId: 'career', accent: 'gold', difficulty: 'epic', type: 'duration', target: 90, unit: 'min', timeOfDay: 'afternoon', attribute: 'discipline', frequency: { kind: 'weekdays' }, rate: 0.65 },
+  {
+    id: 'h_workout',
+    name: 'Workout',
+    icon: 'Dumbbell',
+    categoryId: 'fitness',
+    accent: 'ember',
+    difficulty: 'hard',
+    type: 'duration',
+    target: 45,
+    unit: 'min',
+    timeOfDay: 'morning',
+    attribute: 'fitness',
+    frequency: { kind: 'perWeek', times: 5 },
+    rate: 0.85,
+  },
+  {
+    id: 'h_read',
+    name: 'Read',
+    icon: 'BookOpen',
+    categoryId: 'learning',
+    accent: 'sky',
+    difficulty: 'medium',
+    type: 'duration',
+    target: 30,
+    unit: 'min',
+    timeOfDay: 'evening',
+    attribute: 'learning',
+    frequency: { kind: 'daily' },
+    rate: 0.6,
+  },
+  {
+    id: 'h_meditate',
+    name: 'Meditate',
+    icon: 'Brain',
+    categoryId: 'mind',
+    accent: 'violet',
+    difficulty: 'easy',
+    type: 'duration',
+    target: 10,
+    unit: 'min',
+    timeOfDay: 'morning',
+    attribute: 'focus',
+    frequency: { kind: 'daily' },
+    rate: 0.9,
+  },
+  {
+    id: 'h_run',
+    name: 'Run 5 km',
+    icon: 'Footprints',
+    categoryId: 'fitness',
+    accent: 'ember',
+    difficulty: 'hard',
+    type: 'quantity',
+    target: 5,
+    unit: 'km',
+    timeOfDay: 'morning',
+    attribute: 'fitness',
+    frequency: { kind: 'perWeek', times: 3 },
+    rate: 0.7,
+  },
+  {
+    id: 'h_sleep',
+    name: 'Sleep before 11 PM',
+    icon: 'Moon',
+    categoryId: 'recovery',
+    accent: 'slate',
+    difficulty: 'medium',
+    type: 'time',
+    timeTarget: '23:00',
+    timeOfDay: 'evening',
+    attribute: 'recovery',
+    frequency: { kind: 'daily' },
+    rate: 0.75,
+  },
+  {
+    id: 'h_deepwork',
+    name: 'Deep work block',
+    icon: 'Crosshair',
+    categoryId: 'career',
+    accent: 'gold',
+    difficulty: 'epic',
+    type: 'duration',
+    target: 90,
+    unit: 'min',
+    timeOfDay: 'afternoon',
+    attribute: 'discipline',
+    frequency: { kind: 'weekdays' },
+    rate: 0.65,
+  },
 ] as const;
 
 const XP = { easy: 10, medium: 20, hard: 40, epic: 75 } as const;
@@ -114,7 +197,12 @@ export function buildSeed(opts: SeedOptions = {}) {
         if (random() > p) continue;
       }
       doneToday++;
-      const hour = h.timeOfDay === 'morning' ? 7 + Math.floor(random() * 3) : h.timeOfDay === 'evening' ? 19 + Math.floor(random() * 3) : 13 + Math.floor(random() * 3);
+      const hour =
+        h.timeOfDay === 'morning'
+          ? 7 + Math.floor(random() * 3)
+          : h.timeOfDay === 'evening'
+            ? 19 + Math.floor(random() * 3)
+            : 13 + Math.floor(random() * 3);
       const xp = XP[h.difficulty];
       const id = `c_${c++}`;
       completions.push({
@@ -125,26 +213,69 @@ export function buildSeed(opts: SeedOptions = {}) {
         value: 'target' in h ? h.target : undefined,
         xp,
       });
-      xpLog.push({ id: `xp_${id}`, amount: xp, source: 'habit', label: h.name, date, at: `${date}T${pad(hour)}:05:00`, refId: id });
+      xpLog.push({
+        id: `xp_${id}`,
+        amount: xp,
+        source: 'habit',
+        label: h.name,
+        date,
+        at: `${date}T${pad(hour)}:05:00`,
+        refId: id,
+      });
     }
   }
   if (opts.minXP) {
-    const total = (xpLog as Array<{ amount: number }>).reduce((s, t) => s + t.amount, 0);
+    const total = (xpLog as Array<{ amount: number }>).reduce(
+      (s, t) => s + t.amount,
+      0,
+    );
     if (total < opts.minXP) {
-      xpLog.push({ id: 'xp_seed', amount: opts.minXP - total, source: 'adjustment', label: 'Imported progress', date: start, at: createdAt });
+      xpLog.push({
+        id: 'xp_seed',
+        amount: opts.minXP - total,
+        source: 'adjustment',
+        label: 'Imported progress',
+        date: start,
+        at: createdAt,
+      });
     }
   }
 
   const state = {
     schemaVersion: 1,
-    user: { id: 'u_seed', name: 'Ava', avatar: '⚒️', focusAreas: ['fitness', 'learning', 'mind'], ambition: 'balanced', createdAt },
-    settings: { theme: 'dark', reducedMotion: 'system', weekStartsOn: 1, notificationsEnabled: false, soundEnabled: false, autoShield: false, xpTable: { ...XP } },
+    user: {
+      id: 'u_seed',
+      name: 'Ava',
+      avatar: '⚒️',
+      focusAreas: ['fitness', 'learning', 'mind'],
+      ambition: 'balanced',
+      createdAt,
+    },
+    settings: {
+      theme: 'dark',
+      reducedMotion: 'system',
+      weekStartsOn: 1,
+      notificationsEnabled: false,
+      soundEnabled: false,
+      autoShield: false,
+      xpTable: { ...XP },
+    },
     categories: [],
     habits,
     completions,
     xpLog,
     goals: [
-      { id: 'g_half', title: 'Run a half marathon', icon: 'Mountain', attribute: 'fitness', habitIds: ['h_run', 'h_workout', 'h_sleep'], targetSessions: 120, startDate: start, targetDate: addDays(today, 120), createdAt },
+      {
+        id: 'g_half',
+        title: 'Run a half marathon',
+        icon: 'Mountain',
+        attribute: 'fitness',
+        habitIds: ['h_run', 'h_workout', 'h_sleep'],
+        targetSessions: 120,
+        startDate: start,
+        targetDate: addDays(today, 120),
+        createdAt,
+      },
     ],
     quests: [],
     achievements: [],

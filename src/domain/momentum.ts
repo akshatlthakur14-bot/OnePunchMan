@@ -51,5 +51,11 @@ export function computeMomentum(
     explanation = `Your completion rate is holding steady at ${Math.round(thisRate * 100)}%.`;
   }
 
-  return { delta, label, thisWeekRate: thisRate, lastWeekRate: lastRate, explanation };
+  return {
+    delta,
+    label,
+    thisWeekRate: thisRate,
+    lastWeekRate: lastRate,
+    explanation,
+  };
 }

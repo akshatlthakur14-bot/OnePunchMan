@@ -51,10 +51,40 @@ export const ATTRIBUTES: Array<{
   accent: Accent;
   description: string;
 }> = [
-  { id: 'fitness', name: 'Fitness', accent: 'ember', description: 'Physical strength and endurance.' },
-  { id: 'focus', name: 'Focus', accent: 'violet', description: 'Deep work and attention.' },
-  { id: 'discipline', name: 'Discipline', accent: 'gold', description: 'Doing hard things on schedule.' },
-  { id: 'learning', name: 'Learning', accent: 'sky', description: 'Knowledge and skill acquisition.' },
-  { id: 'consistency', name: 'Consistency', accent: 'mint', description: 'Showing up, day after day.' },
-  { id: 'recovery', name: 'Recovery', accent: 'slate', description: 'Sleep, rest and restoration.' },
+  {
+    id: 'fitness',
+    name: 'Fitness',
+    accent: 'ember',
+    description: 'Physical strength and endurance.',
+  },
+  {
+    id: 'focus',
+    name: 'Focus',
+    accent: 'violet',
+    description: 'Deep work and attention.',
+  },
+  {
+    id: 'discipline',
+    name: 'Discipline',
+    accent: 'gold',
+    description: 'Doing hard things on schedule.',
+  },
+  {
+    id: 'learning',
+    name: 'Learning',
+    accent: 'sky',
+    description: 'Knowledge and skill acquisition.',
+  },
+  {
+    id: 'consistency',
+    name: 'Consistency',
+    accent: 'mint',
+    description: 'Showing up, day after day.',
+  },
+  {
+    id: 'recovery',
+    name: 'Recovery',
+    accent: 'slate',
+    description: 'Sleep, rest and restoration.',
+  },
 ];

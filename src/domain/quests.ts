@@ -133,7 +133,8 @@ function measure(
   switch (rule.kind) {
     case 'completeHabits': {
       let count = 0;
-      for (const d of days) count += index.completionsByDate.get(d)?.length ?? 0;
+      for (const d of days)
+        count += index.completionsByDate.get(d)?.length ?? 0;
       return { current: count, target: rule.count };
     }
     case 'consistency': {
@@ -143,7 +144,8 @@ function measure(
     case 'perfectDays': {
       let count = 0;
       for (const d of days) {
-        if (summarizeDay(habits, d, index, weekStartsOn).status === 'perfect') count++;
+        if (summarizeDay(habits, d, index, weekStartsOn).status === 'perfect')
+          count++;
       }
       return { current: count, target: rule.count };
     }
@@ -187,9 +189,21 @@ export function questProgress(
       eligible = elapsed / total >= CONSISTENCY_MIN_ELAPSED;
     }
   }
-  const { current, target } = measure(quest.rule, active, range, index, weekStartsOn);
+  const { current, target } = measure(
+    quest.rule,
+    active,
+    range,
+    index,
+    weekStartsOn,
+  );
   const progress = target === 0 ? 0 : Math.min(1, current / target);
-  return { quest, current, target, progress, complete: eligible && current >= target };
+  return {
+    quest,
+    current,
+    target,
+    progress,
+    complete: eligible && current >= target,
+  };
 }
 
 /** Fraction of a consistency quest's period that must elapse before it can complete. */
@@ -226,7 +240,12 @@ export function isPerfectDayDue(
   index: ActivityIndex,
   weekStartsOn: 0 | 1 = 1,
 ): { due: number; completed: number; remaining: number } {
-  const due = dueHabitsOn(habits.filter((h) => !h.archived), date, index, weekStartsOn);
+  const due = dueHabitsOn(
+    habits.filter((h) => !h.archived),
+    date,
+    index,
+    weekStartsOn,
+  );
   const completed = due.filter((h) =>
     index.completionsByKey.has(completionKey(h.id, date)),
   ).length;

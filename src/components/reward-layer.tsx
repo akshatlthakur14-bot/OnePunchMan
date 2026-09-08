@@ -18,11 +18,19 @@ function XPPops() {
         {pops.map((p) => (
           <motion.div
             key={p.id}
-            className="absolute text-base font-bold text-ember tnum drop-shadow-[0_2px_8px_oklch(0.74_0.19_45/60%)]"
+            className="text-ember tnum absolute text-base font-bold drop-shadow-[0_2px_8px_oklch(0.74_0.19_45/60%)]"
             style={{ left: p.x, top: p.y }}
             initial={{ opacity: 0, y: 0, scale: 0.7, x: '-50%' }}
-            animate={{ opacity: [0, 1, 1, 0], y: reduce ? 0 : -56, scale: [0.7, 1.15, 1, 1] }}
-            transition={{ duration: reduce ? 0.3 : 0.9, ease: 'easeOut', times: [0, 0.15, 0.7, 1] }}
+            animate={{
+              opacity: [0, 1, 1, 0],
+              y: reduce ? 0 : -56,
+              scale: [0.7, 1.15, 1, 1],
+            }}
+            transition={{
+              duration: reduce ? 0.3 : 0.9,
+              ease: 'easeOut',
+              times: [0, 0.15, 0.7, 1],
+            }}
             onAnimationComplete={() => removePop(p.id)}
           >
             +{p.xp} XP
@@ -48,7 +56,10 @@ function CelebrationOverlay() {
 
   useEffect(() => {
     if (!celebration) return;
-    const t = setTimeout(dismiss, celebration.kind === 'perfect-day' ? 2200 : 3200);
+    const t = setTimeout(
+      dismiss,
+      celebration.kind === 'perfect-day' ? 2200 : 3200,
+    );
     return () => clearTimeout(t);
   }, [celebration, dismiss]);
 
@@ -59,7 +70,7 @@ function CelebrationOverlay() {
           key={celebration.id}
           role="status"
           aria-live="polite"
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-bg/70 backdrop-blur-sm"
+          className="bg-bg/70 fixed inset-0 z-[70] flex items-center justify-center backdrop-blur-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -68,7 +79,9 @@ function CelebrationOverlay() {
         >
           <motion.div
             className="relative flex flex-col items-center px-8 text-center"
-            initial={reduce ? { opacity: 0 } : { scale: 0.8, opacity: 0, y: 16 }}
+            initial={
+              reduce ? { opacity: 0 } : { scale: 0.8, opacity: 0, y: 16 }
+            }
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={reduce ? { opacity: 0 } : { scale: 0.95, opacity: 0 }}
             transition={{ type: 'spring', stiffness: 220, damping: 20 }}
@@ -80,10 +93,10 @@ function CelebrationOverlay() {
                   'radial-gradient(closest-side, oklch(0.74 0.19 45 / 55%), transparent)',
               }}
             />
-            <div className="mb-5 flex size-20 items-center justify-center rounded-full bg-ember text-[oklch(0.15_0.02_45)] shadow-glow [&_svg]:size-9">
+            <div className="bg-ember shadow-glow mb-5 flex size-20 items-center justify-center rounded-full text-[oklch(0.15_0.02_45)] [&_svg]:size-9">
               <Icon name={CELEBRATION_ICON[celebration.kind]} />
             </div>
-            <div className="eyebrow mb-2 text-ember">
+            <div className="eyebrow text-ember mb-2">
               {celebration.kind === 'level-up'
                 ? 'Level up'
                 : celebration.kind === 'boss'
@@ -92,11 +105,18 @@ function CelebrationOverlay() {
                     ? 'Milestone'
                     : 'Perfect'}
             </div>
-            <h2 className="display text-5xl sm:text-6xl">{celebration.title}</h2>
+            <h2 className="display text-5xl sm:text-6xl">
+              {celebration.title}
+            </h2>
             {celebration.subtitle ? (
-              <p className="mt-3 text-sm text-muted">{celebration.subtitle}</p>
+              <p className="text-muted mt-3 text-sm">{celebration.subtitle}</p>
             ) : null}
-            <Button variant="ghost" size="sm" className="mt-6" onClick={dismiss}>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="mt-6"
+              onClick={dismiss}
+            >
               Continue
             </Button>
           </motion.div>
@@ -117,17 +137,19 @@ function AchievementToasts() {
     const t = setTimeout(() => {
       toast.custom(
         () => (
-          <div className="pop-in flex w-[356px] items-center gap-3 rounded-lg bg-bg-elevated p-3 shadow-lg hairline">
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-md bg-gold/15 text-gold [&_svg]:size-5">
+          <div className="pop-in bg-bg-elevated hairline flex w-[356px] items-center gap-3 rounded-lg p-3 shadow-lg">
+            <div className="bg-gold/15 text-gold flex size-11 shrink-0 items-center justify-center rounded-md [&_svg]:size-5">
               <Icon name={next.icon} />
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
                 <span className="eyebrow">Achievement</span>
-                <Badge variant={RARITY_VARIANT[next.rarity]}>{RARITY_LABEL[next.rarity]}</Badge>
+                <Badge variant={RARITY_VARIANT[next.rarity]}>
+                  {RARITY_LABEL[next.rarity]}
+                </Badge>
               </div>
               <div className="truncate text-sm font-semibold">{next.name}</div>
-              <div className="truncate text-xs text-muted">
+              <div className="text-muted truncate text-xs">
                 {next.description} · +{next.xp} XP
               </div>
             </div>

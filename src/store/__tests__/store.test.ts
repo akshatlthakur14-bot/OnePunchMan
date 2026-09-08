@@ -7,7 +7,12 @@ const NOW = new Date(2026, 8, 8, 9, 0, 0); // 2026-09-08 09:00 local
 function fresh() {
   useForgeStore.getState().resetAll();
   useForgeStore.getState().completeOnboarding(
-    { name: 'Test', avatar: '⚒️', focusAreas: ['fitness'], ambition: 'casual' },
+    {
+      name: 'Test',
+      avatar: '⚒️',
+      focusAreas: ['fitness'],
+      ambition: 'casual',
+    },
     [],
     NOW,
   );
@@ -51,7 +56,9 @@ describe('store: habits and completion', () => {
     const total = after.xpLog.reduce((a, t) => a + t.amount, 0);
     // habit 40 + First Flame 25 + daily quest 100. Monthly consistency must NOT claim on day 1.
     expect(total).toBe(40 + 25 + 100);
-    expect(after.quests.find((q) => q.period === 'monthly')?.claimedAt).toBeUndefined();
+    expect(
+      after.quests.find((q) => q.period === 'monthly')?.claimedAt,
+    ).toBeUndefined();
     expect(after.levelHistory.length).toBeGreaterThan(0);
   });
 
@@ -103,7 +110,14 @@ describe('store: habits and completion', () => {
     // Seed XP just below level 2 (100).
     useForgeStore.setState({
       xpLog: [
-        { id: 'seed', amount: xpToReachLevel(2) - 10, source: 'adjustment', label: 'seed', date: '2026-09-07', at: NOW.toISOString() },
+        {
+          id: 'seed',
+          amount: xpToReachLevel(2) - 10,
+          source: 'adjustment',
+          label: 'seed',
+          date: '2026-09-07',
+          at: NOW.toISOString(),
+        },
       ],
     });
     const r = s.completeHabit(h.id, undefined, undefined, NOW)!;
@@ -119,7 +133,9 @@ describe('store: shields, reconcile, import/export', () => {
     expect(s.shields.available).toBe(1);
     expect(s.useShield('2026-09-07', NOW)).toBe(true);
     expect(useForgeStore.getState().useShield('2026-09-06', NOW)).toBe(false);
-    expect(useForgeStore.getState().shields.used.map((u) => u.date)).toEqual(['2026-09-07']);
+    expect(useForgeStore.getState().shields.used.map((u) => u.date)).toEqual([
+      '2026-09-07',
+    ]);
   });
 
   it('round-trips data through export/import', () => {
@@ -166,8 +182,10 @@ describe('store: shields, reconcile, import/export', () => {
       NOW,
     );
     // Complete every day of last week (Mon 08-31 → Sun 09-06).
-    for (let d = 31; d <= 31; d++) s.completeHabit(h.id, `2026-08-${d}`, undefined, NOW);
-    for (let d = 1; d <= 6; d++) s.completeHabit(h.id, `2026-09-0${d}`, undefined, NOW);
+    for (let d = 31; d <= 31; d++)
+      s.completeHabit(h.id, `2026-08-${d}`, undefined, NOW);
+    for (let d = 1; d <= 6; d++)
+      s.completeHabit(h.id, `2026-09-0${d}`, undefined, NOW);
     useForgeStore.getState().reconcile(NOW);
     const st = useForgeStore.getState();
     const lastWeek = st.bossResults.find((b) => b.weekKey === '2026-W36');
@@ -177,7 +195,13 @@ describe('store: shields, reconcile, import/export', () => {
     expect(st.reviews.some((r) => r.weekKey === '2026-W36')).toBe(true);
     // Reconcile is idempotent.
     useForgeStore.getState().reconcile(NOW);
-    expect(useForgeStore.getState().bossResults.filter((b) => b.weekKey === '2026-W36')).toHaveLength(1);
-    expect(useForgeStore.getState().xpLog.filter((t) => t.source === 'boss')).toHaveLength(1);
+    expect(
+      useForgeStore
+        .getState()
+        .bossResults.filter((b) => b.weekKey === '2026-W36'),
+    ).toHaveLength(1);
+    expect(
+      useForgeStore.getState().xpLog.filter((t) => t.source === 'boss'),
+    ).toHaveLength(1);
   });
 });

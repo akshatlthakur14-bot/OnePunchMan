@@ -44,34 +44,64 @@ export function Heatmap({
     return labels;
   }, [columns]);
 
-  const dayNames = weekStartsOn === 1 ? ['Mon', '', 'Wed', '', 'Fri', '', 'Sun'] : ['Sun', '', 'Tue', '', 'Thu', '', 'Sat'];
+  const dayNames =
+    weekStartsOn === 1
+      ? ['Mon', '', 'Wed', '', 'Fri', '', 'Sun']
+      : ['Sun', '', 'Tue', '', 'Thu', '', 'Sat'];
 
   return (
-    <div className="overflow-x-auto scrollbar-none">
+    <div className="scrollbar-none overflow-x-auto">
       <div className="inline-flex min-w-full flex-col gap-1">
-        <div className="relative ml-8 h-4 text-2xs text-subtle">
+        <div className="text-2xs text-subtle relative ml-8 h-4">
           {monthLabels.map((m) => (
-            <span key={m.col} className="absolute" style={{ left: `calc(${m.col} * 14px)` }}>
+            <span
+              key={m.col}
+              className="absolute"
+              style={{ left: `calc(${m.col} * 14px)` }}
+            >
               {m.label}
             </span>
           ))}
         </div>
         <div className="flex gap-1">
-          <div className="flex w-7 flex-col gap-[3px] text-2xs text-subtle">
+          <div className="text-2xs text-subtle flex w-7 flex-col gap-[3px]">
             {dayNames.map((d, i) => (
               <span key={i} className="h-[11px] leading-[11px]">
                 {d}
               </span>
             ))}
           </div>
-          <div className="flex gap-[3px]" role="grid" aria-label="Activity heatmap">
+          <div
+            className="flex gap-[3px]"
+            role="grid"
+            aria-label="Activity heatmap"
+          >
             {columns.map((col, ci) => (
               <div key={ci} className="flex flex-col gap-[3px]" role="row">
                 {col.map((date) => {
                   const s = days.get(date);
                   const future = date > today;
-                  const ratio = s && s.due > 0 ? s.completed / s.due : s && s.completed > 0 ? 1 : 0;
-                  const level = future ? -1 : !s || (s.due === 0 && s.completed === 0) ? 0 : ratio >= 1 ? 4 : ratio >= 0.66 ? 3 : ratio >= 0.33 ? 2 : ratio > 0 ? 1 : s.status === 'shielded' ? 0 : 0;
+                  const ratio =
+                    s && s.due > 0
+                      ? s.completed / s.due
+                      : s && s.completed > 0
+                        ? 1
+                        : 0;
+                  const level = future
+                    ? -1
+                    : !s || (s.due === 0 && s.completed === 0)
+                      ? 0
+                      : ratio >= 1
+                        ? 4
+                        : ratio >= 0.66
+                          ? 3
+                          : ratio >= 0.33
+                            ? 2
+                            : ratio > 0
+                              ? 1
+                              : s.status === 'shielded'
+                                ? 0
+                                : 0;
                   const isMissed = s?.status === 'missed';
                   const cell = (
                     <button
@@ -89,8 +119,9 @@ export function Heatmap({
                         level === 2 && 'bg-ember/55',
                         level === 3 && 'bg-ember/80',
                         level === 4 && 'bg-ember',
-                        s?.status === 'shielded' && 'ring-1 ring-sky ring-inset',
-                        date === today && 'outline outline-1 outline-fg/60',
+                        s?.status === 'shielded' &&
+                          'ring-sky ring-1 ring-inset',
+                        date === today && 'outline-fg/60 outline outline-1',
                       )}
                       data-dow={dayOfWeek(date)}
                     />
@@ -110,7 +141,7 @@ export function Heatmap({
             ))}
           </div>
         </div>
-        <div className="mt-1 ml-8 flex items-center gap-1.5 text-2xs text-subtle">
+        <div className="text-2xs text-subtle mt-1 ml-8 flex items-center gap-1.5">
           Less
           {[0, 1, 2, 3, 4].map((l) => (
             <span
@@ -126,8 +157,9 @@ export function Heatmap({
             />
           ))}
           More
-          <span className="ml-3 size-[11px] rounded-[2px] bg-rose/25" /> Missed
-          <span className="ml-2 size-[11px] rounded-[2px] ring-1 ring-sky ring-inset" /> Shielded
+          <span className="bg-rose/25 ml-3 size-[11px] rounded-[2px]" /> Missed
+          <span className="ring-sky ml-2 size-[11px] rounded-[2px] ring-1 ring-inset" />{' '}
+          Shielded
         </div>
       </div>
     </div>

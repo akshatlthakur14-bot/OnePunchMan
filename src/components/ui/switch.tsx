@@ -9,7 +9,7 @@ export const Switch = React.forwardRef<
   <SwitchPrimitive.Root
     ref={ref}
     className={cn(
-      'peer inline-flex h-6 w-10 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ember/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-ember data-[state=unchecked]:bg-surface-3',
+      'peer focus-visible:ring-ember/70 focus-visible:ring-offset-bg data-[state=checked]:bg-ember data-[state=unchecked]:bg-surface-3 inline-flex h-6 w-10 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
       className,
     )}
     {...props}
@@ -38,7 +38,9 @@ export function SwitchRow({
         <label htmlFor={id} className="block text-sm font-medium">
           {label}
         </label>
-        {description ? <p className="text-xs text-subtle">{description}</p> : null}
+        {description ? (
+          <p className="text-subtle text-xs">{description}</p>
+        ) : null}
       </div>
       <Switch id={id} checked={checked} onCheckedChange={onCheckedChange} />
     </div>

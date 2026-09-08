@@ -39,7 +39,9 @@
   --shadow-sm: 0 1px 2px oklch(0 0 0 / 30%);
   --shadow-md: 0 8px 24px -8px oklch(0 0 0 / 55%);
   --shadow-lg: 0 24px 60px -20px oklch(0 0 0 / 70%);
-  --glow-ember: 0 0 0 1px oklch(0.74 0.19 45 / 25%), 0 8px 32px -8px oklch(0.74 0.19 45 / 45%);
+  --glow-ember:
+    0 0 0 1px oklch(0.74 0.19 45 / 25%),
+    0 8px 32px -8px oklch(0.74 0.19 45 / 45%);
 
   --nav-height: 64px;
   --safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -297,7 +299,7 @@
   padding-bottom: calc(var(--safe-bottom) + 0.5rem);
 }
 @utility accent-* {
-  --accent: --value(--color- *);
+  --accent: --value(--color-*);
 }
 @utility text-balance {
   text-wrap: balance;

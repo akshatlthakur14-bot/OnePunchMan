@@ -10,10 +10,10 @@ const buttonVariants = cva(
       variant: {
         primary:
           'bg-ember text-[oklch(0.15_0.02_45)] shadow-[0_1px_0_oklch(1_0_0/20%)_inset,0_6px_20px_-8px_var(--ember)] hover:bg-ember-strong hover:text-white',
-        secondary:
-          'bg-surface-2 text-fg hairline hover:bg-surface-3',
+        secondary: 'bg-surface-2 text-fg hairline hover:bg-surface-3',
         ghost: 'text-muted hover:bg-surface-2 hover:text-fg',
-        outline: 'border border-border-strong bg-transparent text-fg hover:bg-surface-2',
+        outline:
+          'border border-border-strong bg-transparent text-fg hover:bg-surface-2',
         danger: 'bg-rose/15 text-rose hover:bg-rose/25',
         link: 'text-ember underline-offset-4 hover:underline',
       },
@@ -30,7 +30,8 @@ const buttonVariants = cva(
 );
 
 export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+  extends
+    React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
   asChild?: boolean;
 }

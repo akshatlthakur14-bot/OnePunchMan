@@ -26,7 +26,10 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, State> {
           title="This screen hit a snag"
           description="Something went wrong rendering this page. Your progress is still safe locally."
           action={
-            <Button onClick={() => this.setState({ error: null })} variant="secondary">
+            <Button
+              onClick={() => this.setState({ error: null })}
+              variant="secondary"
+            >
               Try again
             </Button>
           }

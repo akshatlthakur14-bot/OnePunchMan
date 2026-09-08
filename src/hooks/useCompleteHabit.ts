@@ -16,13 +16,19 @@ export function useCompleteHabit() {
   const complete = useCallback(
     (
       habitId: string,
-      opts: { date?: string; value?: number; origin?: { x: number; y: number } } = {},
+      opts: {
+        date?: string;
+        value?: number;
+        origin?: { x: number; y: number };
+      } = {},
     ): CompletionResult | null => {
       let result: CompletionResult | null = null;
       try {
         result = completeHabit(habitId, opts.date, opts.value);
       } catch {
-        toast.error('Something went wrong saving your habit. Your progress is still safe locally.');
+        toast.error(
+          'Something went wrong saving your habit. Your progress is still safe locally.',
+        );
         return null;
       }
       if (!result) return null;
@@ -40,7 +46,11 @@ export function useCompleteHabit() {
           levelUp: result.levelUp,
         });
       } else if (result.bossDefeatedNow) {
-        celebrate({ kind: 'boss', title: 'Boss defeated', subtitle: 'The week is yours.' });
+        celebrate({
+          kind: 'boss',
+          title: 'Boss defeated',
+          subtitle: 'The week is yours.',
+        });
       } else if (result.streakMilestone) {
         celebrate({
           kind: 'milestone',
@@ -48,13 +58,19 @@ export function useCompleteHabit() {
           subtitle: `+${result.streakMilestone * 5} XP milestone bonus`,
         });
       } else if (result.perfectDay) {
-        celebrate({ kind: 'perfect-day', title: 'Perfect day', subtitle: 'Every habit, done.' });
+        celebrate({
+          kind: 'perfect-day',
+          title: 'Perfect day',
+          subtitle: 'Every habit, done.',
+        });
       }
 
       if (result.achievements.length) enqueueAchievements(result.achievements);
 
       for (const q of result.questsCompleted) {
-        toast.success(`Quest complete: ${q.title}`, { description: `+${q.reward.xp} XP` });
+        toast.success(`Quest complete: ${q.title}`, {
+          description: `+${q.reward.xp} XP`,
+        });
       }
       return result;
     },
@@ -66,7 +82,9 @@ export function useCompleteHabit() {
       try {
         uncompleteHabit(habitId, date);
       } catch {
-        toast.error('Could not undo that. Your progress is still safe locally.');
+        toast.error(
+          'Could not undo that. Your progress is still safe locally.',
+        );
       }
     },
     [uncompleteHabit],

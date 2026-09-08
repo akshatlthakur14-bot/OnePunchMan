@@ -1,7 +1,13 @@
 import { useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { DaySummary } from '@/domain';
-import { addDays, daysInMonth, dayOfWeek, formatMonth, startOfMonth } from '@/domain';
+import {
+  addDays,
+  daysInMonth,
+  dayOfWeek,
+  formatMonth,
+  startOfMonth,
+} from '@/domain';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -31,13 +37,19 @@ export function MonthCalendar({
     const n = daysInMonth(month);
     const first = month;
     const offset = (dayOfWeek(first) - weekStartsOn + 7) % 7;
-    const out: Array<string | null> = Array.from({ length: offset }, () => null);
+    const out: Array<string | null> = Array.from(
+      { length: offset },
+      () => null,
+    );
     for (let i = 0; i < n; i++) out.push(addDays(first, i));
     while (out.length % 7 !== 0) out.push(null);
     return out;
   }, [month, weekStartsOn]);
 
-  const names = weekStartsOn === 1 ? ['M', 'T', 'W', 'T', 'F', 'S', 'S'] : ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+  const names =
+    weekStartsOn === 1
+      ? ['M', 'T', 'W', 'T', 'F', 'S', 'S']
+      : ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
   const canForward = month < startOfMonth(today);
 
   return (
@@ -45,20 +57,38 @@ export function MonthCalendar({
       <div className="mb-3 flex items-center justify-between">
         <h3 className="text-sm font-semibold">{formatMonth(month)}</h3>
         <div className="flex gap-1">
-          <Button variant="ghost" size="icon-sm" aria-label="Previous month" onClick={() => setMonth(addDays(month, -1).slice(0, 7) + '-01')}>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            aria-label="Previous month"
+            onClick={() => setMonth(addDays(month, -1).slice(0, 7) + '-01')}
+          >
             <ChevronLeft />
           </Button>
-          <Button variant="ghost" size="icon-sm" aria-label="Next month" disabled={!canForward} onClick={() => setMonth(addDays(month, daysInMonth(month)))}>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            aria-label="Next month"
+            disabled={!canForward}
+            onClick={() => setMonth(addDays(month, daysInMonth(month)))}
+          >
             <ChevronRight />
           </Button>
         </div>
       </div>
-      <div className="grid grid-cols-7 gap-1 text-center text-2xs text-subtle" aria-hidden>
+      <div
+        className="text-2xs text-subtle grid grid-cols-7 gap-1 text-center"
+        aria-hidden
+      >
         {names.map((n, i) => (
           <span key={i}>{n}</span>
         ))}
       </div>
-      <div className="mt-1 grid grid-cols-7 gap-1" role="grid" aria-label={formatMonth(month)}>
+      <div
+        className="mt-1 grid grid-cols-7 gap-1"
+        role="grid"
+        aria-label={formatMonth(month)}
+      >
         {cells.map((date, i) =>
           date ? (
             <button
@@ -69,10 +99,10 @@ export function MonthCalendar({
               aria-pressed={selected === date}
               onClick={() => onSelect(date)}
               className={cn(
-                'flex aspect-square items-center justify-center rounded-md text-xs transition-transform tnum hover:scale-105 disabled:opacity-30',
+                'tnum flex aspect-square items-center justify-center rounded-md text-xs transition-transform hover:scale-105 disabled:opacity-30',
                 STATUS_CLASS[days.get(date)?.status ?? 'none'],
-                date === today && 'outline outline-1 outline-fg/50',
-                selected === date && 'ring-2 ring-fg/80',
+                date === today && 'outline-fg/50 outline outline-1',
+                selected === date && 'ring-fg/80 ring-2',
               )}
             >
               {Number(date.slice(8))}

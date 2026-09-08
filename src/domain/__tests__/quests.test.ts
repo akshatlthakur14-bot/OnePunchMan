@@ -3,7 +3,13 @@ import { generateQuests, isQuestExpired, questProgress } from '../quests';
 import { completion, habit, index, streakOf, TODAY } from './fixtures';
 
 describe('quests', () => {
-  const habits = [habit({ id: 'a' }), habit({ id: 'b' }), habit({ id: 'c' }), habit({ id: 'd' }), habit({ id: 'e' })];
+  const habits = [
+    habit({ id: 'a' }),
+    habit({ id: 'b' }),
+    habit({ id: 'c' }),
+    habit({ id: 'd' }),
+    habit({ id: 'e' }),
+  ];
 
   it('generates nothing without habits', () => {
     expect(generateQuests([], TODAY, index([]))).toEqual([]);
@@ -40,15 +46,30 @@ describe('quests', () => {
     const qs = generateQuests(one, TODAY, index([]));
     const monthly = qs[2]!;
     // 8 days in September so far, all done: 100% but too early to complete.
-    const early = questProgress(monthly, one, index(streakOf('a', TODAY, 8)), TODAY);
+    const early = questProgress(
+      monthly,
+      one,
+      index(streakOf('a', TODAY, 8)),
+      TODAY,
+    );
     expect(early.current).toBe(100);
     expect(early.complete).toBe(false);
     // Day 25: 70% elapsed → eligible.
-    const late = questProgress(monthly, one, index(streakOf('a', '2026-09-25', 25)), '2026-09-25');
+    const late = questProgress(
+      monthly,
+      one,
+      index(streakOf('a', '2026-09-25', 25)),
+      '2026-09-25',
+    );
     expect(late.current).toBe(100);
     expect(late.complete).toBe(true);
     // Month over, 80% → complete.
-    const done = questProgress(monthly, one, index(streakOf('a', '2026-09-30', 27)), '2026-10-02');
+    const done = questProgress(
+      monthly,
+      one,
+      index(streakOf('a', '2026-09-30', 27)),
+      '2026-10-02',
+    );
     expect(done.current).toBe(90);
     expect(done.complete).toBe(true);
   });

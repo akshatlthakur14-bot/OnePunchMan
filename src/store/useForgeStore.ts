@@ -105,7 +105,9 @@ export interface ForgeActions {
   pushNotifications: (items: ForgeData['notifications']) => void;
   dismissInsight: (id: string) => void;
   updateSettings: (patch: Partial<Settings>) => void;
-  updateProfile: (patch: Partial<Pick<User, 'name' | 'avatar' | 'ambition' | 'focusAreas'>>) => void;
+  updateProfile: (
+    patch: Partial<Pick<User, 'name' | 'avatar' | 'ambition' | 'focusAreas'>>,
+  ) => void;
   /** Runs period rollovers (quests, boss, reviews, shields). Idempotent. */
   reconcile: (now?: Date) => void;
   importData: (data: unknown) => boolean;
@@ -149,10 +151,18 @@ function settleQuests(
   const xpLog = [...data.xpLog];
   const quests = data.quests.map((q) => {
     if (q.claimedAt) return q;
-    const p = questProgress(q, data.habits, index, today, data.settings.weekStartsOn);
+    const p = questProgress(
+      q,
+      data.habits,
+      index,
+      today,
+      data.settings.weekStartsOn,
+    );
     if (!p.complete) return q;
     claimed.push(q);
-    xpLog.push(xpTx(q.reward.xp, 'quest', `Quest: ${q.title}`, today, at, q.id));
+    xpLog.push(
+      xpTx(q.reward.xp, 'quest', `Quest: ${q.title}`, today, at, q.id),
+    );
     return { ...q, claimedAt: at };
   });
   return { quests, xpLog, claimed };
@@ -162,9 +172,18 @@ function checkAchievements(
   data: ForgeData,
   today: DateKey,
   at: string,
-): { unlocked: AchievementSpec[]; xpLog: XPTransaction[]; achievements: ForgeData['achievements'] } {
+): {
+  unlocked: AchievementSpec[];
+  xpLog: XPTransaction[];
+  achievements: ForgeData['achievements'];
+} {
   const index = buildActivityIndex(data.completions, data.shields.used);
-  const streak = computeStreaks(data.habits, index, today, data.settings.weekStartsOn);
+  const streak = computeStreaks(
+    data.habits,
+    index,
+    today,
+    data.settings.weekStartsOn,
+  );
   const level = levelState(totalXP(data.xpLog));
   const unlockedIds = new Set(data.achievements.map((a) => a.id));
   const unlocked = newlyUnlocked(
@@ -183,7 +202,9 @@ function checkAchievements(
   );
   const xpLog = [...data.xpLog];
   for (const a of unlocked) {
-    xpLog.push(xpTx(a.xp, 'achievement', `Achievement: ${a.name}`, today, at, a.id));
+    xpLog.push(
+      xpTx(a.xp, 'achievement', `Achievement: ${a.name}`, today, at, a.id),
+    );
   }
   return {
     unlocked,
@@ -240,7 +261,9 @@ export const useForgeStore = create<ForgeStore>()(
       updateHabit: (id, patch, now = new Date()) => {
         const at = nowISO(now);
         set((s) => ({
-          habits: s.habits.map((h) => (h.id === id ? { ...h, ...patch, updatedAt: at } : h)),
+          habits: s.habits.map((h) =>
+            h.id === id ? { ...h, ...patch, updatedAt: at } : h,
+          ),
         }));
       },
 
@@ -252,14 +275,20 @@ export const useForgeStore = create<ForgeStore>()(
         set((s) => ({
           habits: s.habits.filter((h) => h.id !== id),
           completions: s.completions.filter((c) => c.habitId !== id),
-          goals: s.goals.map((g) => ({ ...g, habitIds: g.habitIds.filter((x) => x !== id) })),
+          goals: s.goals.map((g) => ({
+            ...g,
+            habitIds: g.habitIds.filter((x) => x !== id),
+          })),
         }));
       },
 
       reorderHabits: (ids) => {
         const order = new Map(ids.map((id, i) => [id, i]));
         set((s) => ({
-          habits: s.habits.map((h) => ({ ...h, order: order.get(h.id) ?? h.order })),
+          habits: s.habits.map((h) => ({
+            ...h,
+            order: order.get(h.id) ?? h.order,
+          })),
         }));
       },
 
@@ -269,7 +298,9 @@ export const useForgeStore = create<ForgeStore>()(
         if (!habit) return null;
         const day = date ?? todayKey(now);
         const at = nowISO(now);
-        if (state.completions.some((c) => c.habitId === habitId && c.date === day)) {
+        if (
+          state.completions.some((c) => c.habitId === habitId && c.date === day)
+        ) {
           return null;
         }
         const table = xpTableFromSettings(state.settings);
@@ -279,7 +310,11 @@ export const useForgeStore = create<ForgeStore>()(
           habitId,
           date: day,
           completedAt: at,
-          value: value ?? (habit.type === 'binary' || habit.type === 'time' ? undefined : habit.target),
+          value:
+            value ??
+            (habit.type === 'binary' || habit.type === 'time'
+              ? undefined
+              : habit.target),
           xp,
         };
 
@@ -287,22 +322,37 @@ export const useForgeStore = create<ForgeStore>()(
         let data: ForgeData = {
           ...state,
           completions: [...state.completions, completion],
-          xpLog: [...state.xpLog, xpTx(xp, 'habit', habit.name, day, at, completion.id)],
+          xpLog: [
+            ...state.xpLog,
+            xpTx(xp, 'habit', habit.name, day, at, completion.id),
+          ],
         };
 
         // Streak milestone bonus.
         let index = buildActivityIndex(data.completions, data.shields.used);
         const wk = data.settings.weekStartsOn;
         const streakNow = computeStreaks(data.habits, index, day, wk);
-        const prevIndex = buildActivityIndex(state.completions, state.shields.used);
+        const prevIndex = buildActivityIndex(
+          state.completions,
+          state.shields.used,
+        );
         const streakBefore = computeStreaks(state.habits, prevIndex, day, wk);
         let streakMilestone: number | null = null;
-        if (streakNow.current > streakBefore.current && isMilestone(streakNow.current)) {
+        if (
+          streakNow.current > streakBefore.current &&
+          isMilestone(streakNow.current)
+        ) {
           streakMilestone = streakNow.current;
           const bonus = streakNow.current * 5;
           data.xpLog = [
             ...data.xpLog,
-            xpTx(bonus, 'milestone', `${streakNow.current}-day streak`, day, at),
+            xpTx(
+              bonus,
+              'milestone',
+              `${streakNow.current}-day streak`,
+              day,
+              at,
+            ),
           ];
         }
 
@@ -315,7 +365,11 @@ export const useForgeStore = create<ForgeStore>()(
             counter = 0;
             available = Math.min(SHIELD_MAX, available + 1);
           }
-          data.shields = { ...data.shields, available, earnedFromStreakDays: counter };
+          data.shields = {
+            ...data.shields,
+            available,
+            earnedFromStreakDays: counter,
+          };
         }
 
         // Quests.
@@ -327,8 +381,20 @@ export const useForgeStore = create<ForgeStore>()(
         const weekStart = startOfWeek(day, wk);
         const boss = bossForWeek(weekKeyOf(day, wk));
         const hp = bossHP(data.habits, weekStart, index, wk, table);
-        const dmgNow = bossDamageInWeek(data.habits, weekStart, index, boss, wk);
-        const dmgBefore = bossDamageInWeek(state.habits, weekStart, prevIndex, boss, wk);
+        const dmgNow = bossDamageInWeek(
+          data.habits,
+          weekStart,
+          index,
+          boss,
+          wk,
+        );
+        const dmgBefore = bossDamageInWeek(
+          state.habits,
+          weekStart,
+          prevIndex,
+          boss,
+          wk,
+        );
         const bossDefeatedNow = dmgBefore < hp && dmgNow >= hp;
 
         // Achievements.
@@ -349,7 +415,9 @@ export const useForgeStore = create<ForgeStore>()(
         );
         const perfectDay =
           dueToday.length > 0 &&
-          dueToday.every((h) => index.completionsByKey.has(completionKey(h.id, day)));
+          dueToday.every((h) =>
+            index.completionsByKey.has(completionKey(h.id, day)),
+          );
 
         set({
           completions: data.completions,
@@ -376,12 +444,16 @@ export const useForgeStore = create<ForgeStore>()(
       uncompleteHabit: (habitId, date) => {
         const day = date ?? todayKey();
         set((s) => {
-          const completion = s.completions.find((c) => c.habitId === habitId && c.date === day);
+          const completion = s.completions.find(
+            (c) => c.habitId === habitId && c.date === day,
+          );
           if (!completion) return {};
           return {
             completions: s.completions.filter((c) => c.id !== completion.id),
             // Remove the XP for this completion; quest/achievement XP is kept (no clawbacks).
-            xpLog: s.xpLog.filter((t) => !(t.source === 'habit' && t.refId === completion.id)),
+            xpLog: s.xpLog.filter(
+              (t) => !(t.source === 'habit' && t.refId === completion.id),
+            ),
           };
         });
       },
@@ -393,13 +465,17 @@ export const useForgeStore = create<ForgeStore>()(
       },
 
       updateGoal: (id, patch) => {
-        set((s) => ({ goals: s.goals.map((g) => (g.id === id ? { ...g, ...patch } : g)) }));
+        set((s) => ({
+          goals: s.goals.map((g) => (g.id === id ? { ...g, ...patch } : g)),
+        }));
       },
 
       deleteGoal: (id) => {
         set((s) => ({
           goals: s.goals.filter((g) => g.id !== id),
-          habits: s.habits.map((h) => (h.goalId === id ? { ...h, goalId: undefined } : h)),
+          habits: s.habits.map((h) =>
+            h.goalId === id ? { ...h, goalId: undefined } : h,
+          ),
         }));
       },
 
@@ -420,7 +496,9 @@ export const useForgeStore = create<ForgeStore>()(
       markNotificationsRead: (now = new Date()) => {
         const at = nowISO(now);
         set((s) => ({
-          notifications: s.notifications.map((n) => (n.readAt ? n : { ...n, readAt: at })),
+          notifications: s.notifications.map((n) =>
+            n.readAt ? n : { ...n, readAt: at },
+          ),
         }));
       },
 
@@ -434,7 +512,11 @@ export const useForgeStore = create<ForgeStore>()(
       },
 
       dismissInsight: (id) => {
-        set((s) => ({ dismissedInsights: [...new Set([...s.dismissedInsights, id])].slice(-100) }));
+        set((s) => ({
+          dismissedInsights: [...new Set([...s.dismissedInsights, id])].slice(
+            -100,
+          ),
+        }));
       },
 
       updateSettings: (patch) => {
@@ -460,13 +542,18 @@ export const useForgeStore = create<ForgeStore>()(
         data = { ...data, quests: settled.quests, xpLog: settled.xpLog };
 
         // 2. Drop expired unclaimed quests, ensure current-period quests exist.
-        const kept = data.quests.filter((q) => q.claimedAt || !isQuestExpired(q, today, wk));
+        const kept = data.quests.filter(
+          (q) => q.claimedAt || !isQuestExpired(q, today, wk),
+        );
         const generated = generateQuests(data.habits, today, index, wk);
         const have = new Set(kept.map((q) => q.id));
         const fresh = generated.filter((q) => !have.has(q.id));
         // Keep only the last ~40 claimed quests to bound storage.
         const claimedOld = kept.filter((q) => q.claimedAt).slice(-40);
-        const open = kept.filter((q) => !q.claimedAt && periodKeyFor(q.period, today, wk) === q.periodKey);
+        const open = kept.filter(
+          (q) =>
+            !q.claimedAt && periodKeyFor(q.period, today, wk) === q.periodKey,
+        );
         data.quests = [...claimedOld, ...open, ...fresh];
 
         // 3. Resolve past boss weeks that haven't been resolved.
@@ -483,22 +570,46 @@ export const useForgeStore = create<ForgeStore>()(
           while (weekStart < currentWeekStart && guard++ < 520) {
             const key = weekKeyOf(weekStart, wk);
             const existingIdx = results.findIndex((b) => b.weekKey === key);
-            const existing = existingIdx >= 0 ? results[existingIdx] : undefined;
+            const existing =
+              existingIdx >= 0 ? results[existingIdx] : undefined;
             // A defeated week is final. A survived week is re-evaluated so that
             // back-filled completions can still win it.
             if (!existing?.defeated) {
               const boss = bossForWeek(key);
-              const hp = existing?.hp ?? bossHP(data.habits, weekStart, index, wk, table);
-              const damage = bossDamageInWeek(data.habits, weekStart, index, boss, wk);
+              const hp =
+                existing?.hp ??
+                bossHP(data.habits, weekStart, index, wk, table);
+              const damage = bossDamageInWeek(
+                data.habits,
+                weekStart,
+                index,
+                boss,
+                wk,
+              );
               const defeated = damage >= hp;
               const rewardXP = defeated ? bossRewardXP(hp) : 0;
-              const result = { weekKey: key, bossId: boss.id, hp, damage, defeated, resolvedAt: at, rewardXP };
+              const result = {
+                weekKey: key,
+                bossId: boss.id,
+                hp,
+                damage,
+                defeated,
+                resolvedAt: at,
+                rewardXP,
+              };
               if (existing) results[existingIdx] = result;
               else results.push(result);
               if (defeated) {
                 xpLog = [
                   ...xpLog,
-                  xpTx(rewardXP, 'boss', `Defeated ${boss.name}`, endOfWeek(weekStart, wk), at, key),
+                  xpTx(
+                    rewardXP,
+                    'boss',
+                    `Defeated ${boss.name}`,
+                    endOfWeek(weekStart, wk),
+                    at,
+                    key,
+                  ),
                 ];
               }
             }
@@ -511,7 +622,9 @@ export const useForgeStore = create<ForgeStore>()(
         {
           const lastWeekDay = addDays(startOfWeek(today, wk), -1);
           const key = weekKeyOf(lastWeekDay, wk);
-          const hasHistory = data.completions.some((c) => c.date <= endOfWeek(lastWeekDay, wk));
+          const hasHistory = data.completions.some(
+            (c) => c.date <= endOfWeek(lastWeekDay, wk),
+          );
           if (hasHistory && !data.reviews.some((r) => r.weekKey === key)) {
             const boss = data.bossResults.find((b) => b.weekKey === key);
             const review = generateWeeklyReview(
@@ -530,7 +643,12 @@ export const useForgeStore = create<ForgeStore>()(
         if (data.settings.autoShield && data.shields.available > 0) {
           const broken = findRecoverableDay(data.habits, index, today, wk, 1);
           if (broken && !data.shields.used.some((u) => u.date === broken)) {
-            const streakBefore = computeStreaks(data.habits, index, addDays(broken, -1), wk);
+            const streakBefore = computeStreaks(
+              data.habits,
+              index,
+              addDays(broken, -1),
+              wk,
+            );
             if (streakBefore.current >= 3) {
               data.shields = {
                 ...data.shields,
@@ -577,11 +695,21 @@ export const useForgeStore = create<ForgeStore>()(
       importData: (raw) => {
         try {
           const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
-          const payload = parsed && typeof parsed === 'object' && 'state' in parsed ? parsed.state : parsed;
-          if (!payload || typeof payload !== 'object' || !Array.isArray((payload as ForgeData).habits)) {
+          const payload =
+            parsed && typeof parsed === 'object' && 'state' in parsed
+              ? parsed.state
+              : parsed;
+          if (
+            !payload ||
+            typeof payload !== 'object' ||
+            !Array.isArray((payload as ForgeData).habits)
+          ) {
             return false;
           }
-          const data = migrate(payload, (payload as ForgeData).schemaVersion ?? 0);
+          const data = migrate(
+            payload,
+            (payload as ForgeData).schemaVersion ?? 0,
+          );
           set({ ...data });
           get().reconcile();
           return true;
@@ -622,7 +750,8 @@ export const useForgeStore = create<ForgeStore>()(
       name: STORAGE_KEY,
       version: SCHEMA_VERSION,
       storage: createJSONStorage(() => createStorage()),
-      migrate: (persisted, version) => migrate(persisted, version) as unknown as ForgeStore,
+      migrate: (persisted, version) =>
+        migrate(persisted, version) as unknown as ForgeStore,
       partialize: (s) => ({
         schemaVersion: s.schemaVersion,
         user: s.user,
@@ -645,4 +774,3 @@ export const useForgeStore = create<ForgeStore>()(
     },
   ),
 );
-

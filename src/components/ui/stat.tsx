@@ -20,9 +20,13 @@ export function Stat({
     <div className={cn('card-surface rounded-lg px-4 py-3.5', className)}>
       <div className="flex items-center justify-between gap-2">
         <span className="eyebrow">{label}</span>
-        {icon ? <span className="text-subtle [&_svg]:size-4">{icon}</span> : null}
+        {icon ? (
+          <span className="text-subtle [&_svg]:size-4">{icon}</span>
+        ) : null}
       </div>
-      <div className="mt-1.5 text-2xl font-semibold tracking-tight tnum">{value}</div>
+      <div className="tnum mt-1.5 text-2xl font-semibold tracking-tight">
+        {value}
+      </div>
       {hint ? (
         <div
           className={cn(

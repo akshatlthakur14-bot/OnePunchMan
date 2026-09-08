@@ -196,4 +196,3 @@ export const HABIT_ICON_CHOICES: IconName[] = [
   'Zap',
   'Star',
 ];
-

@@ -67,7 +67,11 @@ export function generateNotifications(
     });
   }
 
-  if (!ctx.boss.defeated && ctx.boss.progress >= 0.75 && ctx.boss.daysLeft <= 2) {
+  if (
+    !ctx.boss.defeated &&
+    ctx.boss.progress >= 0.75 &&
+    ctx.boss.daysLeft <= 2
+  ) {
     out.push({
       id: `boss-close:${ctx.boss.weekKey}`,
       kind: 'boss',

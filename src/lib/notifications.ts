@@ -18,9 +18,17 @@ export async function requestNotificationPermission(): Promise<boolean> {
 }
 
 export function showBrowserNotification(title: string, body: string): void {
-  if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+  if (
+    typeof Notification === 'undefined' ||
+    Notification.permission !== 'granted'
+  )
+    return;
   try {
-    new Notification(title, { body, icon: '/icons/icon-192.png', silent: true });
+    new Notification(title, {
+      body,
+      icon: '/icons/icon-192.png',
+      silent: true,
+    });
   } catch {
     /* ignore — notifications are best-effort */
   }

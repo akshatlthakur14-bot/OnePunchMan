@@ -23,9 +23,12 @@ export interface HabitRowProps {
 }
 
 function targetLabel(habit: Habit): string | null {
-  if (habit.type === 'duration' && habit.target) return formatMinutes(habit.target);
-  if (habit.type === 'quantity' && habit.target) return `${habit.target} ${habit.unit ?? ''}`.trim();
-  if (habit.type === 'time' && habit.timeTarget) return `by ${habit.timeTarget}`;
+  if (habit.type === 'duration' && habit.target)
+    return formatMinutes(habit.target);
+  if (habit.type === 'quantity' && habit.target)
+    return `${habit.target} ${habit.unit ?? ''}`.trim();
+  if (habit.type === 'time' && habit.timeTarget)
+    return `by ${habit.timeTarget}`;
   return null;
 }
 
@@ -44,11 +47,16 @@ export function HabitRow({
   const categories = useForgeStore((s) => s.categories);
   const category = categoryById(categories, habit.categoryId);
   const target = targetLabel(habit);
-  const canFocus = showFocus && !completed && (habit.type === 'duration' || habit.type === 'quantity');
+  const canFocus =
+    showFocus &&
+    !completed &&
+    (habit.type === 'duration' || habit.type === 'quantity');
 
   const handleToggle = () => {
     const rect = btnRef.current?.getBoundingClientRect();
-    onToggle(rect ? { x: rect.left + rect.width / 2, y: rect.top } : { x: 0, y: 0 });
+    onToggle(
+      rect ? { x: rect.left + rect.width / 2, y: rect.top } : { x: 0, y: 0 },
+    );
   };
 
   return (
@@ -71,7 +79,7 @@ export function HabitRow({
         aria-pressed={completed}
         aria-label={completed ? `Undo ${habit.name}` : `Complete ${habit.name}`}
         className={cn(
-          'relative flex size-10 shrink-0 items-center justify-center rounded-full border-2 transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-ember/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg',
+          'focus-visible:ring-ember/70 focus-visible:ring-offset-bg relative flex size-10 shrink-0 items-center justify-center rounded-full border-2 transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
           completed
             ? 'border-transparent bg-(--accent) text-[oklch(0.15_0.02_45)] shadow-[0_0_20px_-4px_var(--accent)]'
             : 'border-border-strong bg-transparent text-transparent hover:border-(--accent) hover:bg-(--accent)/10',
@@ -118,13 +126,13 @@ export function HabitRow({
             {habit.name}
           </span>
           {streak >= 2 ? (
-            <span className="inline-flex items-center gap-0.5 text-2xs font-semibold text-ember tnum">
+            <span className="text-2xs text-ember tnum inline-flex items-center gap-0.5 font-semibold">
               <Flame className="size-3" />
               {streak}
             </span>
           ) : null}
         </div>
-        <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-2xs text-subtle">
+        <div className="text-2xs text-subtle mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
           <span className="text-(--accent)/90">{category.name}</span>
           <span aria-hidden>·</span>
           <span>{DIFFICULTY_LABEL[habit.difficulty]}</span>
@@ -140,7 +148,7 @@ export function HabitRow({
       {canFocus ? (
         <Link
           to={`/focus/${habit.id}`}
-          className="hidden size-8 items-center justify-center rounded-full text-subtle transition-colors hover:bg-surface-2 hover:text-fg group-hover:flex focus-visible:flex"
+          className="text-subtle hover:bg-surface-2 hover:text-fg hidden size-8 items-center justify-center rounded-full transition-colors group-hover:flex focus-visible:flex"
           aria-label={`Start focus mode for ${habit.name}`}
         >
           <Timer className="size-4" />
@@ -149,8 +157,10 @@ export function HabitRow({
 
       <span
         className={cn(
-          'shrink-0 rounded-full px-2 py-0.5 text-2xs font-bold tnum',
-          completed ? 'bg-(--accent)/15 text-(--accent)' : 'bg-surface-3 text-muted',
+          'text-2xs tnum shrink-0 rounded-full px-2 py-0.5 font-bold',
+          completed
+            ? 'bg-(--accent)/15 text-(--accent)'
+            : 'bg-surface-3 text-muted',
         )}
       >
         +{xp} XP

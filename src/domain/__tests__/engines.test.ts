@@ -23,7 +23,12 @@ describe('attributes', () => {
 
   it('attributes credit contributing habits and trend', () => {
     const h = habit({ id: 'a', attribute: 'fitness' });
-    const attrs = computeAttributes([h], index(streakOf('a', TODAY, 20, 40)), TODAY, 20);
+    const attrs = computeAttributes(
+      [h],
+      index(streakOf('a', TODAY, 20, 40)),
+      TODAY,
+      20,
+    );
     const fitness = attrs.find((a) => a.id === 'fitness')!;
     expect(fitness.score).toBeGreaterThan(80);
     expect(fitness.trend).toBeGreaterThan(0);
@@ -60,7 +65,8 @@ describe('projection', () => {
     const run = habit({ id: 'run', type: 'quantity', target: 5, unit: 'km' });
     // Completed every other day for 30 days → 50%.
     const c = [];
-    for (let i = 0; i < 30; i += 2) c.push(completion('run', addDays(TODAY, -i), 40, 8, 5));
+    for (let i = 0; i < 30; i += 2)
+      c.push(completion('run', addDays(TODAY, -i), 40, 8, 5));
     const p = projectHabit(run, index(c), TODAY, 30);
     expect(p.sessions).toBe(15);
     expect(p.amount).toBe(75);
@@ -142,8 +148,17 @@ describe('weekly review', () => {
   it('summarises a week', () => {
     const a = habit({ id: 'a' });
     const b = habit({ id: 'b' });
-    const c = [...streakOf('a', '2026-09-06', 7), ...streakOf('b', '2026-09-06', 3)];
-    const r = generateWeeklyReview([a, b], c, index(c), '2026-09-03', undefined);
+    const c = [
+      ...streakOf('a', '2026-09-06', 7),
+      ...streakOf('b', '2026-09-06', 3),
+    ];
+    const r = generateWeeklyReview(
+      [a, b],
+      c,
+      index(c),
+      '2026-09-03',
+      undefined,
+    );
     expect(r.weekKey).toBe('2026-W36');
     expect(r.habitsCompleted).toBe(10);
     expect(r.completionRate).toBeCloseTo(10 / 14);
@@ -160,8 +175,16 @@ describe('shields & recovery', () => {
     const h = habit({ id: 'a' });
     const c = streakOf('a', addDays(TODAY, -2), 5);
     expect(findRecoverableDay([h], index(c), TODAY)).toBe(addDays(TODAY, -1));
-    expect(findRecoverableDay([h], index(c, [addDays(TODAY, -1)]), TODAY)).toBeNull();
-    expect(findRecoverableDay([h], index(streakOf('a', addDays(TODAY, -1), 3)), TODAY)).toBeNull();
+    expect(
+      findRecoverableDay([h], index(c, [addDays(TODAY, -1)]), TODAY),
+    ).toBeNull();
+    expect(
+      findRecoverableDay(
+        [h],
+        index(streakOf('a', addDays(TODAY, -1), 3)),
+        TODAY,
+      ),
+    ).toBeNull();
   });
 
   it('builds a recovery plan from the most reliable, easiest habits', () => {
@@ -184,12 +207,21 @@ describe('shields & recovery', () => {
 describe('starter habits', () => {
   it('suggests a balanced set sized by ambition', () => {
     expect(suggestStarterHabits(['fitness', 'mind'], 'casual')).toHaveLength(3);
-    expect(suggestStarterHabits(['fitness', 'mind'], 'balanced')).toHaveLength(5);
-    const relentless = suggestStarterHabits(['fitness', 'mind', 'learning'], 'relentless');
+    expect(suggestStarterHabits(['fitness', 'mind'], 'balanced')).toHaveLength(
+      5,
+    );
+    const relentless = suggestStarterHabits(
+      ['fitness', 'mind', 'learning'],
+      'relentless',
+    );
     expect(relentless).toHaveLength(8);
     expect(new Set(relentless.map((h) => h.key)).size).toBe(8);
     expect(suggestStarterHabits([], 'casual').length).toBe(3);
-    expect(suggestStarterHabits(['fitness'], 'casual').every((h) => h.difficulty !== 'hard')).toBe(true);
+    expect(
+      suggestStarterHabits(['fitness'], 'casual').every(
+        (h) => h.difficulty !== 'hard',
+      ),
+    ).toBe(true);
   });
 
   it('lastNDays helper is consistent', () => {

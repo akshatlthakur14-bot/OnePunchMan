@@ -29,7 +29,10 @@ import { useToday } from '@/hooks/useToday';
 export function useActivityIndex(): ActivityIndex {
   const completions = useForgeStore((s) => s.completions);
   const shields = useForgeStore((s) => s.shields.used);
-  return useMemo(() => buildActivityIndex(completions, shields), [completions, shields]);
+  return useMemo(
+    () => buildActivityIndex(completions, shields),
+    [completions, shields],
+  );
 }
 
 export function useWeekStartsOn() {
@@ -54,7 +57,10 @@ export function useStreak() {
   const index = useActivityIndex();
   const wk = useWeekStartsOn();
   const today = useToday();
-  return useMemo(() => computeStreaks(habits, index, today, wk), [habits, index, today, wk]);
+  return useMemo(
+    () => computeStreaks(habits, index, today, wk),
+    [habits, index, today, wk],
+  );
 }
 
 export interface TodayHabit {
@@ -91,7 +97,15 @@ export function useDailyScore(date?: string) {
   const settings = useForgeStore((s) => s.settings);
   const day = date ?? today;
   return useMemo(
-    () => computeDailyScore(habits, day, index, currentStreak, wk, xpTableFromSettings(settings)),
+    () =>
+      computeDailyScore(
+        habits,
+        day,
+        index,
+        currentStreak,
+        wk,
+        xpTableFromSettings(settings),
+      ),
     [habits, day, index, currentStreak, wk, settings],
   );
 }
@@ -101,7 +115,10 @@ export function useMomentum() {
   const index = useActivityIndex();
   const wk = useWeekStartsOn();
   const today = useToday();
-  return useMemo(() => computeMomentum(habits, index, today, wk), [habits, index, today, wk]);
+  return useMemo(
+    () => computeMomentum(habits, index, today, wk),
+    [habits, index, today, wk],
+  );
 }
 
 export function useBoss() {
@@ -111,7 +128,14 @@ export function useBoss() {
   const today = useToday();
   const settings = useForgeStore((s) => s.settings);
   return useMemo(
-    () => computeBossProgress(habits, today, index, wk, xpTableFromSettings(settings)),
+    () =>
+      computeBossProgress(
+        habits,
+        today,
+        index,
+        wk,
+        xpTableFromSettings(settings),
+      ),
     [habits, index, today, wk, settings],
   );
 }
@@ -125,7 +149,9 @@ export function useQuests(): QuestProgress[] {
   return useMemo(
     () =>
       quests
-        .filter((q) => !q.claimedAt || q.periodKey === today || q.period !== 'daily')
+        .filter(
+          (q) => !q.claimedAt || q.periodKey === today || q.period !== 'daily',
+        )
         .map((q) => questProgress(q, habits, index, today, wk)),
     [quests, habits, index, today, wk],
   );
@@ -148,7 +174,10 @@ export function useSynergies() {
   const index = useActivityIndex();
   const wk = useWeekStartsOn();
   const today = useToday();
-  return useMemo(() => computeSynergies(habits, index, today, 60, wk), [habits, index, today, wk]);
+  return useMemo(
+    () => computeSynergies(habits, index, today, 60, wk),
+    [habits, index, today, wk],
+  );
 }
 
 export function useInsights(): AIInsight[] {
@@ -174,7 +203,17 @@ export function useInsights(): AIInsight[] {
       hour,
       weekStartsOn: wk,
     }).filter((i) => !dismissed.includes(i.id));
-  }, [habits, completions, index, streak, momentum, synergies, today, wk, dismissed]);
+  }, [
+    habits,
+    completions,
+    index,
+    streak,
+    momentum,
+    synergies,
+    today,
+    wk,
+    dismissed,
+  ]);
 }
 
 export function useUnreadNotificationCount() {
@@ -184,5 +223,7 @@ export function useUnreadNotificationCount() {
 }
 
 export function useHabitById(id: string | undefined) {
-  return useForgeStore((s) => (id ? s.habits.find((h) => h.id === id) : undefined));
+  return useForgeStore((s) =>
+    id ? s.habits.find((h) => h.id === id) : undefined,
+  );
 }

@@ -1,7 +1,16 @@
 import type { Accent } from '@/domain';
 import type { CSSProperties } from 'react';
 
-export const ACCENTS: Accent[] = ['ember', 'gold', 'sky', 'violet', 'mint', 'rose', 'lime', 'slate'];
+export const ACCENTS: Accent[] = [
+  'ember',
+  'gold',
+  'sky',
+  'violet',
+  'mint',
+  'rose',
+  'lime',
+  'slate',
+];
 
 export function accentVar(accent: Accent): string {
   return `var(--${accent})`;

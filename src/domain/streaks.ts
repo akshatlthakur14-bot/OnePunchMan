@@ -103,7 +103,8 @@ export function computeStreaks(
 
   // Current streak: walk back from today. Today only counts once it has activity;
   // if today has no activity yet, start from yesterday (streak is "at risk", not broken).
-  const todayHasActivity = (index.completionsByDate.get(today)?.length ?? 0) > 0;
+  const todayHasActivity =
+    (index.completionsByDate.get(today)?.length ?? 0) > 0;
   const todayDue = dueHabitsOn(active, today, index, weekStartsOn).length;
   let current = 0;
   let cursor = todayHasActivity || todayDue === 0 ? today : addDays(today, -1);
@@ -111,8 +112,10 @@ export function computeStreaks(
   while (cursor >= first) {
     if (isStreakDay(cursor, index, active, weekStartsOn)) {
       // Only count days with due habits or activity — rest days pass through.
-      const hadDue = dueHabitsOn(active, cursor, index, weekStartsOn).length > 0;
-      const hadActivity = (index.completionsByDate.get(cursor)?.length ?? 0) > 0;
+      const hadDue =
+        dueHabitsOn(active, cursor, index, weekStartsOn).length > 0;
+      const hadActivity =
+        (index.completionsByDate.get(cursor)?.length ?? 0) > 0;
       if (hadDue || hadActivity || index.shieldedDates.has(cursor)) {
         current++;
         if (!lastActiveDate) lastActiveDate = cursor;
@@ -133,7 +136,11 @@ export function computeStreaks(
       perfectWeeks.add(startOfWeek(d, weekStartsOn));
     }
     if (isStreakDay(d, index, active, weekStartsOn)) {
-      if (summary.due > 0 || summary.completed > 0 || summary.status === 'shielded') {
+      if (
+        summary.due > 0 ||
+        summary.completed > 0 ||
+        summary.status === 'shielded'
+      ) {
         run++;
       }
       longest = Math.max(longest, run);

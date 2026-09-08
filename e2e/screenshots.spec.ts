@@ -38,6 +38,8 @@ test.describe('screenshots', () => {
     await page.getByRole('button', { name: 'Fitness' }).click();
     await page.getByRole('button', { name: 'Learning' }).click();
     await page.waitForTimeout(300);
-    await page.screenshot({ path: `docs/screenshots/onboarding-${info.project.name}.png` });
+    await page.screenshot({
+      path: `docs/screenshots/onboarding-${info.project.name}.png`,
+    });
   });
 });

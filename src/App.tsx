@@ -1,5 +1,11 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router';
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+} from 'react-router';
 import { Toaster, toast } from 'sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { AppShell } from '@/app/app-shell';
@@ -33,7 +39,8 @@ function PageFallback() {
 function RequireUser({ children }: { children: React.ReactNode }) {
   const user = useForgeStore((s) => s.user);
   const location = useLocation();
-  if (!user) return <Navigate to="/welcome" replace state={{ from: location }} />;
+  if (!user)
+    return <Navigate to="/welcome" replace state={{ from: location }} />;
   return <>{children}</>;
 }
 
@@ -42,7 +49,9 @@ function Boot() {
   useReconcile();
   useEffect(() => {
     const onError = () =>
-      toast.error('FORGE could not save to this browser. Your changes stay in memory for this session.');
+      toast.error(
+        'FORGE could not save to this browser. Your changes stay in memory for this session.',
+      );
     window.addEventListener('forge:storage-error', onError);
     return () => window.removeEventListener('forge:storage-error', onError);
   }, []);
@@ -82,13 +91,62 @@ function Router() {
           </RequireUser>
         }
       >
-        <Route index element={<Page><HomePage /></Page>} />
-        <Route path="today" element={<Page><TodayPage /></Page>} />
-        <Route path="quests" element={<Page><QuestsPage /></Page>} />
-        <Route path="analytics" element={<Page><AnalyticsPage /></Page>} />
-        <Route path="character" element={<Page><CharacterPage /></Page>} />
-        <Route path="coach" element={<Page><CoachPage /></Page>} />
-        <Route path="profile" element={<Page><ProfilePage /></Page>} />
+        <Route
+          index
+          element={
+            <Page>
+              <HomePage />
+            </Page>
+          }
+        />
+        <Route
+          path="today"
+          element={
+            <Page>
+              <TodayPage />
+            </Page>
+          }
+        />
+        <Route
+          path="quests"
+          element={
+            <Page>
+              <QuestsPage />
+            </Page>
+          }
+        />
+        <Route
+          path="analytics"
+          element={
+            <Page>
+              <AnalyticsPage />
+            </Page>
+          }
+        />
+        <Route
+          path="character"
+          element={
+            <Page>
+              <CharacterPage />
+            </Page>
+          }
+        />
+        <Route
+          path="coach"
+          element={
+            <Page>
+              <CoachPage />
+            </Page>
+          }
+        />
+        <Route
+          path="profile"
+          element={
+            <Page>
+              <ProfilePage />
+            </Page>
+          }
+        />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

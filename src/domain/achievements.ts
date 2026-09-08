@@ -44,7 +44,9 @@ const consecutivePerfectDays = (ctx: AchievementContext, n: number) => {
     const days = lastNDays(end, n);
     if (
       days.every(
-        (d) => summarizeDay(active, d, ctx.index, ctx.weekStartsOn).status === 'perfect',
+        (d) =>
+          summarizeDay(active, d, ctx.index, ctx.weekStartsOn).status ===
+          'perfect',
       )
     ) {
       return true;

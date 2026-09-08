@@ -19,7 +19,12 @@ describe('xp table', () => {
 
   it('honours overrides and custom tables', () => {
     expect(xpForHabit({ difficulty: 'easy', xpOverride: 33 })).toBe(33);
-    expect(xpForHabit({ difficulty: 'easy' }, { easy: 5, medium: 1, hard: 1, epic: 1 })).toBe(5);
+    expect(
+      xpForHabit(
+        { difficulty: 'easy' },
+        { easy: 5, medium: 1, hard: 1, epic: 1 },
+      ),
+    ).toBe(5);
     expect(xpForHabit({ difficulty: 'hard', xpOverride: 0 })).toBe(40);
   });
 });

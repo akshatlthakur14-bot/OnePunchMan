@@ -45,7 +45,8 @@ export function completion(
 /** Completions for `habitId` on each of the last `n` days ending at `end`. */
 export function streakOf(habitId: string, end: string, n: number, xp = 20) {
   const out: HabitCompletion[] = [];
-  for (let i = 0; i < n; i++) out.push(completion(habitId, addDays(end, -i), xp));
+  for (let i = 0; i < n; i++)
+    out.push(completion(habitId, addDays(end, -i), xp));
   return out;
 }
 

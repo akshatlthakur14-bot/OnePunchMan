@@ -45,7 +45,9 @@ export function NotificationsPanel({
       <DialogContent size="sm">
         <DialogHeader>
           <DialogTitle>Notifications</DialogTitle>
-          <DialogDescription>Quiet by design. Only what matters.</DialogDescription>
+          <DialogDescription>
+            Quiet by design. Only what matters.
+          </DialogDescription>
         </DialogHeader>
         <DialogBody className="pb-6">
           {notifications.length === 0 ? (
@@ -66,7 +68,7 @@ export function NotificationsPanel({
                       if (n.to) navigate(n.to);
                     }}
                     className={cn(
-                      'flex w-full items-start gap-3 rounded-md px-3 py-2.5 text-left transition-colors hover:bg-surface-2',
+                      'hover:bg-surface-2 flex w-full items-start gap-3 rounded-md px-3 py-2.5 text-left transition-colors',
                     )}
                   >
                     <span
@@ -77,10 +79,14 @@ export function NotificationsPanel({
                       aria-hidden
                     />
                     <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-medium">{n.title}</span>
-                      <span className="block text-xs text-muted">{n.body}</span>
+                      <span className="block text-sm font-medium">
+                        {n.title}
+                      </span>
+                      <span className="text-muted block text-xs">{n.body}</span>
                     </span>
-                    <span className="text-2xs text-faint tnum">{timeAgo(n.createdAt)}</span>
+                    <span className="text-2xs text-faint tnum">
+                      {timeAgo(n.createdAt)}
+                    </span>
                   </button>
                 </li>
               ))}

@@ -12,7 +12,12 @@ import { SegmentedProgress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { SectionHeader } from '@/components/ui/card';
-import { useActiveHabits, useInsights, useQuests, useTodayHabits } from '@/store/selectors';
+import {
+  useActiveHabits,
+  useInsights,
+  useQuests,
+  useTodayHabits,
+} from '@/store/selectors';
 import { useCompleteHabit } from '@/hooks/useCompleteHabit';
 import { QuestCard } from '@/components/widgets/quest-card';
 import { Icon } from '@/components/icon';
@@ -54,7 +59,13 @@ export default function HomePage() {
               </Button>
             }
           />
-          {today.length > 0 ? <SegmentedProgress total={today.length} filled={done} className="mb-1" /> : null}
+          {today.length > 0 ? (
+            <SegmentedProgress
+              total={today.length}
+              filled={done}
+              className="mb-1"
+            />
+          ) : null}
 
           {habits.length === 0 ? (
             <EmptyState
@@ -62,7 +73,10 @@ export default function HomePage() {
               title="Your Forge is waiting"
               description="Add your first habit. Small, specific, daily. That's how everything starts."
               action={
-                <Button onClick={() => setEditorOpen(true)} data-testid="home-create-habit">
+                <Button
+                  onClick={() => setEditorOpen(true)}
+                  data-testid="home-create-habit"
+                >
                   <Plus />
                   Create a habit
                 </Button>
@@ -77,21 +91,25 @@ export default function HomePage() {
             />
           ) : (
             <ul className="flex flex-col gap-2" aria-label="Today's habits">
-              {[...remaining, ...today.filter((t) => t.completion)].slice(0, 6).map((t) => (
-                <li key={t.habit.id}>
-                  <HabitRow
-                    habit={t.habit}
-                    completed={!!t.completion}
-                    xp={t.xp}
-                    streak={t.streak}
-                    compact
-                    showFocus
-                    onToggle={(origin) =>
-                      t.completion ? uncomplete(t.habit.id) : complete(t.habit.id, { origin })
-                    }
-                  />
-                </li>
-              ))}
+              {[...remaining, ...today.filter((t) => t.completion)]
+                .slice(0, 6)
+                .map((t) => (
+                  <li key={t.habit.id}>
+                    <HabitRow
+                      habit={t.habit}
+                      completed={!!t.completion}
+                      xp={t.xp}
+                      streak={t.streak}
+                      compact
+                      showFocus
+                      onToggle={(origin) =>
+                        t.completion
+                          ? uncomplete(t.habit.id)
+                          : complete(t.habit.id, { origin })
+                      }
+                    />
+                  </li>
+                ))}
               {today.length > 6 ? (
                 <li className="pt-1 text-center">
                   <Button asChild variant="link" size="sm">
@@ -117,17 +135,21 @@ export default function HomePage() {
             {topInsight ? (
               <Link
                 to="/coach"
-                className="card-surface group flex items-start gap-3 rounded-lg p-4 transition-colors hover:bg-surface-2"
+                className="card-surface group hover:bg-surface-2 flex items-start gap-3 rounded-lg p-4 transition-colors"
               >
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-violet/15 text-violet">
+                <span className="bg-violet/15 text-violet flex size-9 shrink-0 items-center justify-center rounded-full">
                   <Sparkles className="size-4" />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="eyebrow block">Forge AI</span>
-                  <span className="block truncate text-sm font-semibold">{topInsight.title}</span>
-                  <span className="line-clamp-2 text-xs text-muted">{topInsight.body}</span>
+                  <span className="block truncate text-sm font-semibold">
+                    {topInsight.title}
+                  </span>
+                  <span className="text-muted line-clamp-2 text-xs">
+                    {topInsight.body}
+                  </span>
                 </span>
-                <ArrowRight className="mt-1 size-4 shrink-0 text-subtle transition-transform group-hover:translate-x-0.5" />
+                <ArrowRight className="text-subtle mt-1 size-4 shrink-0 transition-transform group-hover:translate-x-0.5" />
               </Link>
             ) : null}
           </div>

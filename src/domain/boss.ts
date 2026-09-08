@@ -103,7 +103,10 @@ export function bossHP(
       potential += xpForHabit(h, xpTable);
     }
   }
-  return Math.max(BOSS_MIN_HP, Math.round((potential * BOSS_HP_RATIO) / 10) * 10);
+  return Math.max(
+    BOSS_MIN_HP,
+    Math.round((potential * BOSS_HP_RATIO) / 10) * 10,
+  );
 }
 
 export function bossDamageFor(
@@ -145,7 +148,8 @@ export function computeBossProgress(
   const weekStart = startOfWeek(today, weekStartsOn);
   const weekKey = weekKeyOf(today, weekStartsOn);
   const boss = bossForWeek(weekKey);
-  const hp = hpOverride ?? bossHP(habits, weekStart, index, weekStartsOn, xpTable);
+  const hp =
+    hpOverride ?? bossHP(habits, weekStart, index, weekStartsOn, xpTable);
   const damage = bossDamageInWeek(habits, weekStart, index, boss, weekStartsOn);
   const remaining = Math.max(0, hp - damage);
   return {

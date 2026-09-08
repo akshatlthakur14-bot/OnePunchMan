@@ -2,7 +2,13 @@ import { useId } from 'react';
 import { cn } from '@/lib/utils';
 
 /** FORGE mark: an anvil-cut "F" on a warm gradient. */
-export function LogoMark({ className, size = 28 }: { className?: string; size?: number }) {
+export function LogoMark({
+  className,
+  size = 28,
+}: {
+  className?: string;
+  size?: number;
+}) {
   // Unique gradient id: a hidden duplicate (e.g. the collapsed sidebar) would otherwise shadow it.
   const id = `forge-g-${useId().replace(/:/g, '')}`;
   return (
@@ -24,14 +30,21 @@ export function LogoMark({ className, size = 28 }: { className?: string; size?: 
         d="M10 8h13v4.5h-8.2v3h6.8V20h-6.8v5H10z"
         fill="oklch(0.14 0.02 45)"
       />
-      <path d="M10 8h13v4.5h-8.2v3h6.8V20h-6.8v5H10z" fill="white" opacity="0.08" />
+      <path
+        d="M10 8h13v4.5h-8.2v3h6.8V20h-6.8v5H10z"
+        fill="white"
+        opacity="0.08"
+      />
     </svg>
   );
 }
 
 export function Wordmark({ className }: { className?: string }) {
   return (
-    <span className={cn('font-semibold tracking-[0.18em] text-fg', className)} aria-label="FORGE">
+    <span
+      className={cn('text-fg font-semibold tracking-[0.18em]', className)}
+      aria-label="FORGE"
+    >
       FORGE
     </span>
   );

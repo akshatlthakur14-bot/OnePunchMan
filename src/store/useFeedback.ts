@@ -41,5 +41,6 @@ export const useFeedback = create<FeedbackState>((set) => ({
   dismissCelebration: () => set({ celebration: null }),
   enqueueAchievements: (a) =>
     set((s) => ({ achievementQueue: [...s.achievementQueue, ...a] })),
-  shiftAchievement: () => set((s) => ({ achievementQueue: s.achievementQueue.slice(1) })),
+  shiftAchievement: () =>
+    set((s) => ({ achievementQueue: s.achievementQueue.slice(1) })),
 }));

@@ -10,7 +10,13 @@ import { accentStyle } from '@/lib/accent';
 import { categoryById, bossRewardXP } from '@/domain';
 import { cn, formatNumber } from '@/lib/utils';
 
-export function BossCard({ detailed, className }: { detailed?: boolean; className?: string }) {
+export function BossCard({
+  detailed,
+  className,
+}: {
+  detailed?: boolean;
+  className?: string;
+}) {
   const boss = useBoss();
   const categories = useForgeStore((s) => s.categories);
   const reduce = useReducedMotion();
@@ -20,8 +26,8 @@ export function BossCard({ detailed, className }: { detailed?: boolean; classNam
   const inner = (
     <div
       className={cn(
-        'relative overflow-hidden rounded-xl bg-bg-elevated p-5 hairline',
-        boss.defeated && 'ring-1 ring-mint/40',
+        'bg-bg-elevated hairline relative overflow-hidden rounded-xl p-5',
+        boss.defeated && 'ring-mint/40 ring-1',
         className,
       )}
       style={accentStyle(boss.boss.accent)}
@@ -29,7 +35,10 @@ export function BossCard({ detailed, className }: { detailed?: boolean; classNam
       <div
         aria-hidden
         className="pointer-events-none absolute -top-16 -right-10 size-56 rounded-full opacity-50 blur-3xl"
-        style={{ background: 'radial-gradient(closest-side, color-mix(in oklab, var(--accent) 50%, transparent), transparent)' }}
+        style={{
+          background:
+            'radial-gradient(closest-side, color-mix(in oklab, var(--accent) 50%, transparent), transparent)',
+        }}
       />
       <div className="relative flex items-start gap-4">
         <motion.div
@@ -46,27 +55,39 @@ export function BossCard({ detailed, className }: { detailed?: boolean; classNam
               <Badge variant="success">Defeated</Badge>
             ) : (
               <Badge variant="outline">
-                {boss.daysLeft === 0 ? 'Last day' : `${boss.daysLeft + 1} days left`}
+                {boss.daysLeft === 0
+                  ? 'Last day'
+                  : `${boss.daysLeft + 1} days left`}
               </Badge>
             )}
           </div>
-          <h3 className="mt-0.5 truncate text-lg font-semibold tracking-tight">{boss.boss.name}</h3>
-          <p className="text-xs text-subtle">{boss.boss.title}</p>
+          <h3 className="mt-0.5 truncate text-lg font-semibold tracking-tight">
+            {boss.boss.name}
+          </h3>
+          <p className="text-subtle text-xs">{boss.boss.title}</p>
         </div>
         <div className="text-right">
-          <div className="text-xl font-semibold tnum">{formatNumber(hpLeft)}</div>
+          <div className="tnum text-xl font-semibold">
+            {formatNumber(hpLeft)}
+          </div>
           <div className="eyebrow">HP left</div>
         </div>
       </div>
 
       <div className="relative mt-4">
-        <div className="mb-1.5 flex justify-between text-2xs text-subtle tnum">
+        <div className="text-2xs text-subtle tnum mb-1.5 flex justify-between">
           <span>
             {formatNumber(boss.damage)} / {formatNumber(boss.hp)} damage
           </span>
           <span>{Math.round(boss.progress * 100)}%</span>
         </div>
-        <Progress value={boss.progress} size="lg" glow={!boss.defeated} color={boss.defeated ? 'var(--mint)' : undefined} label="Boss damage" />
+        <Progress
+          value={boss.progress}
+          size="lg"
+          glow={!boss.defeated}
+          color={boss.defeated ? 'var(--mint)' : undefined}
+          label="Boss damage"
+        />
       </div>
 
       {detailed ? (
@@ -83,9 +104,10 @@ export function BossCard({ detailed, className }: { detailed?: boolean; classNam
           </div>
         </div>
       ) : (
-        <p className="relative mt-3 flex items-center gap-1.5 text-xs text-subtle">
+        <p className="text-subtle relative mt-3 flex items-center gap-1.5 text-xs">
           <Swords className="size-3.5" />
-          Every completed habit deals damage. {weakness.name} habits deal double.
+          Every completed habit deals damage. {weakness.name} habits deal
+          double.
         </p>
       )}
     </div>
@@ -93,7 +115,11 @@ export function BossCard({ detailed, className }: { detailed?: boolean; classNam
 
   if (detailed) return inner;
   return (
-    <Link to="/quests" className="block rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ember" aria-label="Open boss battle">
+    <Link
+      to="/quests"
+      className="focus-visible:ring-ember block rounded-xl outline-none focus-visible:ring-2"
+      aria-label="Open boss battle"
+    >
       {inner}
     </Link>
   );

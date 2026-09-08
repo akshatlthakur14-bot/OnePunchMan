@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { computeStreaks, habitStreak, nextMilestone, summarizeDay } from '../streaks';
+import {
+  computeStreaks,
+  habitStreak,
+  nextMilestone,
+  summarizeDay,
+} from '../streaks';
 import { addDays } from '../dates';
 import { completion, habit, index, streakOf, TODAY } from './fixtures';
 
@@ -22,21 +27,31 @@ describe('computeStreaks', () => {
   });
 
   it('does not break when today is not done yet, but flags risk', () => {
-    const s = computeStreaks([h], index(streakOf('a', addDays(TODAY, -1), 4)), TODAY);
+    const s = computeStreaks(
+      [h],
+      index(streakOf('a', addDays(TODAY, -1), 4)),
+      TODAY,
+    );
     expect(s.current).toBe(4);
     expect(s.atRisk).toBe(true);
     expect(s.todayCounted).toBe(false);
   });
 
   it('breaks on a missed day', () => {
-    const c = [...streakOf('a', TODAY, 2), ...streakOf('a', addDays(TODAY, -3), 6)];
+    const c = [
+      ...streakOf('a', TODAY, 2),
+      ...streakOf('a', addDays(TODAY, -3), 6),
+    ];
     const s = computeStreaks([h], index(c), TODAY);
     expect(s.current).toBe(2);
     expect(s.longest).toBe(6);
   });
 
   it('a shield bridges a missed day', () => {
-    const c = [...streakOf('a', TODAY, 2), ...streakOf('a', addDays(TODAY, -3), 6)];
+    const c = [
+      ...streakOf('a', TODAY, 2),
+      ...streakOf('a', addDays(TODAY, -3), 6),
+    ];
     const s = computeStreaks([h], index(c, [addDays(TODAY, -2)]), TODAY);
     expect(s.current).toBe(9);
   });
@@ -55,7 +70,11 @@ describe('computeStreaks', () => {
 
   it('a partially completed day still counts for the streak but not as perfect', () => {
     const b = habit({ id: 'b' });
-    const c = [completion('a', TODAY), completion('a', addDays(TODAY, -1)), completion('b', addDays(TODAY, -1))];
+    const c = [
+      completion('a', TODAY),
+      completion('a', addDays(TODAY, -1)),
+      completion('b', addDays(TODAY, -1)),
+    ];
     const s = computeStreaks([h, b], index(c), TODAY);
     expect(s.current).toBe(2);
     expect(s.perfectDays).toBe(1);
@@ -67,17 +86,29 @@ describe('summarizeDay', () => {
   const b = habit({ id: 'b' });
   it('classifies days', () => {
     expect(summarizeDay([a, b], TODAY, index([])).status).toBe('missed');
-    expect(summarizeDay([a, b], TODAY, index([completion('a', TODAY)])).status).toBe('partial');
     expect(
-      summarizeDay([a, b], TODAY, index([completion('a', TODAY), completion('b', TODAY)])).status,
+      summarizeDay([a, b], TODAY, index([completion('a', TODAY)])).status,
+    ).toBe('partial');
+    expect(
+      summarizeDay(
+        [a, b],
+        TODAY,
+        index([completion('a', TODAY), completion('b', TODAY)]),
+      ).status,
     ).toBe('perfect');
-    expect(summarizeDay([a, b], TODAY, index([], [TODAY])).status).toBe('shielded');
+    expect(summarizeDay([a, b], TODAY, index([], [TODAY])).status).toBe(
+      'shielded',
+    );
     const later = habit({ id: 'c', startDate: addDays(TODAY, 1) });
     expect(summarizeDay([later], TODAY, index([])).status).toBe('none');
   });
 
   it('sums XP', () => {
-    const s = summarizeDay([a, b], TODAY, index([completion('a', TODAY, 40), completion('b', TODAY, 10)]));
+    const s = summarizeDay(
+      [a, b],
+      TODAY,
+      index([completion('a', TODAY, 40), completion('b', TODAY, 10)]),
+    );
     expect(s.xp).toBe(50);
     expect(s.completed).toBe(2);
     expect(s.due).toBe(2);
@@ -94,7 +125,10 @@ describe('habitStreak', () => {
 
   it('ignores today when not yet done and resets on a miss', () => {
     const h = habit({ id: 'a' });
-    const c = [...streakOf('a', addDays(TODAY, -1), 3), ...streakOf('a', addDays(TODAY, -6), 10)];
+    const c = [
+      ...streakOf('a', addDays(TODAY, -1), 3),
+      ...streakOf('a', addDays(TODAY, -6), 10),
+    ];
     const s = habitStreak(h, index(c), TODAY);
     expect(s.current).toBe(3);
     expect(s.longest).toBe(10);

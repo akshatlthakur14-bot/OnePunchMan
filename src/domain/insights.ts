@@ -30,7 +30,15 @@ export interface InsightContext {
   weekStartsOn: 0 | 1;
 }
 
-const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const WEEKDAYS = [
+  'Sunday',
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+];
 
 /**
  * FORGE AI (Phase 4 — rule-based). Each rule inspects behaviour and yields a
@@ -41,8 +49,10 @@ export function generateInsights(ctx: InsightContext): AIInsight[] {
   const out: AIInsight[] = [];
   const at = nowISO();
   const active = ctx.habits.filter((h) => !h.archived);
-  const habitName = (id: string) => active.find((h) => h.id === id)?.name ?? 'a habit';
-  const push = (i: Omit<AIInsight, 'generatedAt'>) => out.push({ ...i, generatedAt: at });
+  const habitName = (id: string) =>
+    active.find((h) => h.id === id)?.name ?? 'a habit';
+  const push = (i: Omit<AIInsight, 'generatedAt'>) =>
+    out.push({ ...i, generatedAt: at });
 
   if (active.length === 0) {
     push({
@@ -62,7 +72,9 @@ export function generateInsights(ctx: InsightContext): AIInsight[] {
     const remaining = due.filter(
       (h) => !ctx.index.completionsByKey.has(completionKey(h.id, ctx.today)),
     );
-    const easiest = [...remaining].sort((a, b) => a.difficulty.localeCompare(b.difficulty))[0];
+    const easiest = [...remaining].sort((a, b) =>
+      a.difficulty.localeCompare(b.difficulty),
+    )[0];
     push({
       id: 'streak-risk',
       kind: 'warning',
@@ -95,7 +107,9 @@ export function generateInsights(ctx: InsightContext): AIInsight[] {
   }
 
   // Time-of-day pattern.
-  const recent = ctx.completions.filter((c) => c.date >= addDays(ctx.today, -30));
+  const recent = ctx.completions.filter(
+    (c) => c.date >= addDays(ctx.today, -30),
+  );
   if (recent.length >= 12) {
     const p = timeOfDayProfile(recent);
     const total = p.morning + p.afternoon + p.evening + p.night;
@@ -121,7 +135,12 @@ export function generateInsights(ctx: InsightContext): AIInsight[] {
   }
 
   // Weakest habit recommendation.
-  const perf = habitPerformance(active, ctx.index, lastNDays(ctx.today, 21), ctx.weekStartsOn);
+  const perf = habitPerformance(
+    active,
+    ctx.index,
+    lastNDays(ctx.today, 21),
+    ctx.weekStartsOn,
+  );
   const { best, weakest } = bestAndWeakest(perf);
   if (weakest && weakest.due >= 5 && weakest.rate < 0.5) {
     const h = active.find((x) => x.id === weakest.habitId);
@@ -146,8 +165,12 @@ export function generateInsights(ctx: InsightContext): AIInsight[] {
   }
 
   // Best day of week.
-  const wd = weekdayProfile(active, ctx.index, lastNDays(ctx.today, 42), ctx.weekStartsOn)
-    .filter((d) => d.samples >= 6);
+  const wd = weekdayProfile(
+    active,
+    ctx.index,
+    lastNDays(ctx.today, 42),
+    ctx.weekStartsOn,
+  ).filter((d) => d.samples >= 6);
   if (wd.length >= 4) {
     const sorted = [...wd].sort((a, b) => b.rate - a.rate);
     const top = sorted[0]!;
@@ -164,7 +187,12 @@ export function generateInsights(ctx: InsightContext): AIInsight[] {
   }
 
   // Overload.
-  const dueCount = dueHabitsOn(active, ctx.today, ctx.index, ctx.weekStartsOn).length;
+  const dueCount = dueHabitsOn(
+    active,
+    ctx.today,
+    ctx.index,
+    ctx.weekStartsOn,
+  ).length;
   if (dueCount >= 8 && ctx.momentum.thisWeekRate < 0.55) {
     push({
       id: 'overload',

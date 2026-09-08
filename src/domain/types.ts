@@ -45,24 +45,12 @@ export interface Category {
 }
 
 export type Accent =
-  | 'ember'
-  | 'gold'
-  | 'sky'
-  | 'violet'
-  | 'mint'
-  | 'rose'
-  | 'slate'
-  | 'lime';
+  'ember' | 'gold' | 'sky' | 'violet' | 'mint' | 'rose' | 'slate' | 'lime';
 
 // ───────────────────────────────────────────────────────────────── attributes
 
 export type AttributeId =
-  | 'fitness'
-  | 'focus'
-  | 'discipline'
-  | 'learning'
-  | 'consistency'
-  | 'recovery';
+  'fitness' | 'focus' | 'discipline' | 'learning' | 'consistency' | 'recovery';
 
 export interface AttributeSnapshot {
   id: AttributeId;
@@ -150,12 +138,7 @@ export interface Goal {
 // ───────────────────────────────────────────────────────────────── xp / levels
 
 export type XPSource =
-  | 'habit'
-  | 'quest'
-  | 'boss'
-  | 'achievement'
-  | 'milestone'
-  | 'adjustment';
+  'habit' | 'quest' | 'boss' | 'achievement' | 'milestone' | 'adjustment';
 
 export interface XPTransaction {
   id: Id;
@@ -168,12 +151,7 @@ export interface XPTransaction {
 }
 
 export type Rank =
-  | 'ROOKIE'
-  | 'DISCIPLINED'
-  | 'WARRIOR'
-  | 'ELITE'
-  | 'MASTER'
-  | 'LEGEND';
+  'ROOKIE' | 'DISCIPLINED' | 'WARRIOR' | 'ELITE' | 'MASTER' | 'LEGEND';
 
 export interface LevelUp {
   level: number;
@@ -362,10 +340,7 @@ export interface Projection {
 // ───────────────────────────────────────────────────────────────── AI / review
 
 export type InsightKind =
-  | 'insight'
-  | 'recommendation'
-  | 'warning'
-  | 'celebration';
+  'insight' | 'recommendation' | 'warning' | 'celebration';
 
 export interface AIInsight {
   id: string;

@@ -68,7 +68,12 @@ export function computeDailyScore(
   const dueXP = due.reduce((s, h) => s + xpForHabit(h, xpTable), 0);
   const doneXP = completed.reduce((s, h) => s + xpForHabit(h, xpTable), 0);
   const difficultyPart = dueXP === 0 ? 0 : doneXP / dueXP;
-  const weekRate = completionRate(active, lastNDays(date, 7), index, weekStartsOn);
+  const weekRate = completionRate(
+    active,
+    lastNDays(date, 7),
+    index,
+    weekStartsOn,
+  );
   const consistencyPart = weekRate ?? completionPart;
   const streakPart = clamp01(currentStreak / 30);
 

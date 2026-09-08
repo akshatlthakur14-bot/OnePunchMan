@@ -31,7 +31,11 @@ describe('dates', () => {
       '2026-09-08',
     ]);
     expect(dateRange('2026-09-08', '2026-09-06')).toEqual([]);
-    expect(lastNDays('2026-09-08', 3)).toEqual(['2026-09-06', '2026-09-07', '2026-09-08']);
+    expect(lastNDays('2026-09-08', 3)).toEqual([
+      '2026-09-06',
+      '2026-09-07',
+      '2026-09-08',
+    ]);
   });
 
   it('handles weeks starting Monday or Sunday', () => {

@@ -14,7 +14,12 @@ export const DEFAULT_XP_TABLE: Record<Difficulty, number> = {
   epic: 75,
 };
 
-export const DIFFICULTY_ORDER: Difficulty[] = ['easy', 'medium', 'hard', 'epic'];
+export const DIFFICULTY_ORDER: Difficulty[] = [
+  'easy',
+  'medium',
+  'hard',
+  'epic',
+];
 
 export function xpForHabit(
   habit: Pick<Habit, 'difficulty' | 'xpOverride'>,
