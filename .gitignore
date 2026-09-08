@@ -1,0 +1,26 @@
+# dependencies
+node_modules
+
+# build
+dist
+dev-dist
+*.tsbuildinfo
+
+# testing
+coverage
+playwright-report
+test-results
+blob-report
+playwright/.cache
+
+# env
+.env
+.env.*
+!.env.example
+
+# editor / os
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
+*.log
