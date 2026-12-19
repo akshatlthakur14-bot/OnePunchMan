@@ -3,8 +3,9 @@
 This document is the single source of truth for the Ask Saitama chatbot.
 Every answer the bot gives is taken from one of the entries below.
 
-Format: each entry is a `### Q:` heading (the question), followed by an `A:`
-paragraph (the answer). Entries are grouped by topic with `##` headings.
+Format: each entry is a `### Q:` heading (the question, plus optional
+alternate phrasings after `|`), followed by an `A:` paragraph (the answer).
+Entries are grouped by topic with `##` headings.
 Edit this file and re-run the ingest to update the chatbot.
 
 ## The series
@@ -29,11 +30,11 @@ A: ONE began the One Punch Man webcomic in 2009. The Yusuke Murata remake manga 
 
 A: The webcomic is ONE's original version with simple art and it runs further ahead in the story. The manga by Yusuke Murata retells the same story with highly detailed art and often expands or changes fights and adds new scenes.
 
-### Q: How many seasons does the One Punch Man anime have?
+### Q: How many seasons does the One Punch Man anime have? | Is there a season 3? | When is season 3 coming out?
 
 A: Season 1 (12 episodes) aired in 2015 and Season 2 (12 episodes) aired in 2019. A third season was announced in 2022 to continue the Monster Association arc.
 
-### Q: Which studio animated One Punch Man?
+### Q: Which studio animated One Punch Man? | What studio made season 1? | Who animated season 2?
 
 A: Season 1 was animated by Madhouse and directed by Shingo Natsume, and is famous for its fluid fights. Season 2 was produced by J.C.Staff.
 
@@ -59,7 +60,7 @@ A: Both. The central joke is that Saitama wins every fight instantly, but the se
 
 ## Saitama
 
-### Q: Who is Saitama?
+### Q: Who is Saitama? | Who is the bald hero? | Who is the main character of One Punch Man?
 
 A: Saitama is the main character of One Punch Man: a bald, 25-year-old hero in a yellow jumpsuit, white cape and red gloves who defeats every opponent with one punch. He became a hero "for fun", but his overwhelming strength leaves him bored and emotionally flat.
 
@@ -67,7 +68,7 @@ A: Saitama is the main character of One Punch Man: a bald, 25-year-old hero in a
 
 A: Saitama is 25 years old.
 
-### Q: Why is Saitama bald?
+### Q: Why is Saitama bald? | Why does Saitama have no hair? | Why did Saitama lose his hair?
 
 A: Saitama says he lost all his hair from the stress of his three years of intense daily training. It is one of the running jokes of the series, and he is sensitive about it.
 
@@ -75,7 +76,7 @@ A: Saitama says he lost all his hair from the stress of his three years of inten
 
 A: Saitama says he did 100 push-ups, 100 sit-ups, 100 squats and a 10 km run every day for three years, ate three meals a day and skipped the heating and air conditioning. Most characters think that is ridiculous, and the series hints that he broke through his "limiter" through sheer willpower.
 
-### Q: What is Saitama's workout routine?
+### Q: What is Saitama's workout routine? | What is the Saitama workout? | What exercises does Saitama do?
 
 A: The Saitama workout is 100 push-ups, 100 sit-ups, 100 squats and a 10-kilometer run every single day, plus three meals a day and no heating or air conditioning. He claims he never skipped a day, even when sick, for three years.
 
@@ -87,7 +88,7 @@ A: The limiter is a natural cap on how strong any living being can become. Dr. G
 
 A: That is the leading theory in the story. Dr. Genus believes Saitama removed his limiter, which would explain why he keeps getting stronger in the middle of fights, especially against Cosmic Fear Mode Garou. Saitama himself does not care.
 
-### Q: How strong is Saitama?
+### Q: How strong is Saitama? | How powerful is the main character? | What is Saitama's power level?
 
 A: Saitama's strength has no known limit. No opponent has seriously hurt him, he defeats god-level threats with one punch, and he even got stronger mid-fight against Cosmic Fear Mode Garou. His true power is the central mystery and joke of the series.
 
@@ -95,7 +96,7 @@ A: Saitama's strength has no known limit. No opponent has seriously hurt him, he
 
 A: Saitama has never been defeated in a real fight. The only things that beat him are video games against King, supermarket sales he misses, and the Hero Association's written exam.
 
-### Q: What is Saitama's hero name?
+### Q: What is Saitama's hero name? | What does Caped Baldy mean? | Why is Saitama called Caped Baldy?
 
 A: Saitama's official hero name is Caped Baldy, given to him by the Hero Association. He dislikes it.
 
@@ -157,7 +158,7 @@ A: Saitama wants a fight that actually excites him. He hopes to find an opponent
 
 ## Genos
 
-### Q: Who is Genos?
+### Q: Who is Genos? | Who is the cyborg in One Punch Man? | Who is Saitama's student?
 
 A: Genos is a 19-year-old cyborg and Saitama's disciple. He is an S-Class hero known as the Demon Cyborg, with powerful built-in weapons.
 
@@ -223,7 +224,7 @@ A: Silver Fang, real name Bang, is the S-Class rank 3 hero and an elderly master
 
 A: Bomb is Bang's older brother and a master of the Whirlwind Iron Cutting Fist. He teams up with Bang to fight Garou.
 
-### Q: Who is Atomic Samurai?
+### Q: Who is Atomic Samurai? | Who is the best swordsman in One Punch Man?
 
 A: Atomic Samurai is the S-Class rank 4 hero and the world's best swordsman. His signature Atomic Slash cuts an enemy into countless pieces in an instant.
 
@@ -283,7 +284,7 @@ A: Metal Bat is the S-Class rank 15 hero, a delinquent-style fighter with a meta
 
 A: Puri-Puri Prisoner is an S-Class hero who is also a real prison inmate, let out to fight monsters. He is famous for his "Angel Style" transformation.
 
-### Q: Who is Mumen Rider?
+### Q: Who is Mumen Rider? | Who is the bicycle hero? | Who is License-less Rider?
 
 A: Mumen Rider, the License-less Rider, is the C-Class rank 1 hero who rides a bicycle. He has no powers, yet he faces monsters he cannot beat because protecting people is what a hero does.
 
@@ -373,7 +374,7 @@ A: Psykos is a powerful esper and the real mastermind of the Monster Association
 
 A: Gouketsu is a former martial arts champion who chose to become a monster rather than die. He attacks a martial arts tournament where Saitama, disguised as Charanko, defeats him in one punch.
 
-### Q: What is the God entity in One Punch Man?
+### Q: What is the God entity in One Punch Man? | Who is God in One Punch Man?
 
 A: "God" is a mysterious being that grants power to humans and monsters, including Psykos and Garou. Blast is secretly working to stop it. It is the biggest unsolved mystery in the story.
 
@@ -391,7 +392,7 @@ A: Heroes are ranked from strongest to weakest as S-Class, A-Class, B-Class and 
 
 A: C-Class heroes must perform at least one heroic deed every week. If they don't, they lose their hero license.
 
-### Q: What are the disaster levels?
+### Q: What are the disaster levels? | What are the monster threat levels? | How are monsters ranked?
 
 A: The Hero Association rates threats as Wolf (danger to a few people), Tiger (danger to many), Demon (danger to a city), Dragon (danger to several cities) and God (danger to all of humanity).
 
@@ -463,10 +464,20 @@ A: Yes, especially if you like action and comedy. Season 1 is widely considered 
 
 A: I answer questions about One Punch Man using this Q&A knowledge base: Saitama, Genos, the heroes, the villains, the Hero Association, the main story arcs, the anime and the manga. Try asking "How did Saitama get so strong?" or "Who is Garou?"
 
-### Q: Hi
+### Q: Hi | Hello | Hey there | Good morning
 
 A: Yo. I'm Saitama—well, a bot that knows about me. Ask me anything about One Punch Man: heroes, monsters, ranks, arcs. Keep it quick though, there's a supermarket sale later.
 
-### Q: Thank you
+### Q: Thank you | Thanks | Thanks a lot | Bye
 
 A: OK. Anytime. Come back if you have more One Punch Man questions.
+
+## About this chatbot
+
+### Q: Can you answer questions about other anime? | Who is Naruto? | Tell me about One Piece or Dragon Ball
+
+A: I only know One Punch Man. Ask me about Saitama, Genos, the heroes, the monsters or the story arcs instead—those I can answer in one punch.
+
+### Q: Can you help with something that isn't One Punch Man? | What's the weather? | Can you help with my homework?
+
+A: Sorry, I'm a One Punch Man bot. I only answer questions from my One Punch Man Q&A, like "Who is Garou?" or "How did Saitama get so strong?"
