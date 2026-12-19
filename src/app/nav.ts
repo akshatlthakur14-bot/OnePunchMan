@@ -3,6 +3,7 @@ import {
   Bot,
   CalendarCheck,
   Home,
+  MessageCircle,
   ScrollText,
   User,
   UserRound,
@@ -24,5 +25,6 @@ export const NAV: NavItem[] = [
   { to: '/analytics', label: 'Analytics', icon: BarChart3, mobile: true },
   { to: '/character', label: 'Character', icon: UserRound },
   { to: '/coach', label: 'AI Coach', icon: Bot, mobile: true },
+  { to: '/saitama', label: 'Ask Saitama', icon: MessageCircle },
   { to: '/profile', label: 'Profile', icon: User },
 ];
