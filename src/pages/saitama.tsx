@@ -8,7 +8,8 @@ import { cn } from '@/lib/utils';
 interface Msg {
   role: 'user' | 'assistant';
   content: string;
-  sources?: { id: string; title: string }[];
+  matched?: string | null;
+  related?: string[];
   error?: boolean;
 }
 
@@ -55,13 +56,19 @@ export default function SaitamaPage() {
       });
       const data = (await res.json()) as {
         answer?: string;
-        sources?: Msg['sources'];
+        matched?: { question: string } | null;
+        related?: string[];
         error?: string;
       };
       if (!res.ok || !data.answer) throw new Error(data.error || 'No answer');
       setMessages((m) => [
         ...m,
-        { role: 'assistant', content: data.answer!, sources: data.sources },
+        {
+          role: 'assistant',
+          content: data.answer!,
+          matched: data.matched?.question ?? null,
+          related: data.related ?? [],
+        },
       ]);
     } catch (e) {
       setMessages((m) => [
@@ -97,7 +104,7 @@ export default function SaitamaPage() {
           👊
         </div>
         <div className="min-w-0">
-          <div className="eyebrow">One Punch Man · RAG chatbot</div>
+          <div className="eyebrow">One Punch Man · Q&amp;A RAG chatbot</div>
           <h1 className="text-xl font-semibold tracking-tight">Ask Saitama</h1>
         </div>
       </header>
@@ -126,15 +133,23 @@ export default function SaitamaPage() {
                 )}
               >
                 {m.content}
-                {m.sources?.length ? (
-                  <div className="text-subtle mt-2 flex flex-wrap gap-1 text-[11px]">
-                    {m.sources.slice(0, 3).map((s) => (
-                      <span
-                        key={s.id}
-                        className="bg-surface-3 rounded-full px-2 py-0.5"
+                {m.matched ? (
+                  <div className="text-subtle mt-2 text-[11px]">
+                    From Q&amp;A: “{m.matched}”
+                  </div>
+                ) : null}
+                {m.related?.length && i === messages.length - 1 ? (
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {m.related.map((q) => (
+                      <button
+                        key={q}
+                        type="button"
+                        onClick={() => void send(q)}
+                        disabled={loading}
+                        className="border-border-strong text-muted hover:bg-surface-3 hover:text-fg rounded-full border px-2.5 py-1 text-[11px] transition-colors"
                       >
-                        {s.title}
-                      </span>
+                        {q}
+                      </button>
                     ))}
                   </div>
                 ) : null}
