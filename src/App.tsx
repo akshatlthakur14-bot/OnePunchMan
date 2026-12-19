@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react';
 import {
   BrowserRouter,
+  Link,
   Navigate,
   Route,
   Routes,
@@ -25,6 +26,7 @@ const CoachPage = lazy(() => import('@/pages/coach'));
 const ProfilePage = lazy(() => import('@/pages/profile'));
 const OnboardingPage = lazy(() => import('@/pages/onboarding'));
 const FocusPage = lazy(() => import('@/pages/focus'));
+const SaitamaPage = lazy(() => import('@/pages/saitama'));
 
 function PageFallback() {
   return (
@@ -58,6 +60,21 @@ function Boot() {
   return null;
 }
 
+function SaitamaFab() {
+  const { pathname } = useLocation();
+  if (pathname.startsWith('/saitama') || pathname.startsWith('/focus'))
+    return null;
+  return (
+    <Link
+      to="/saitama"
+      aria-label="Ask Saitama, the One Punch Man chatbot"
+      className="fixed right-4 bottom-24 z-40 flex items-center gap-2 rounded-full bg-[#f5c518] px-4 py-2.5 text-sm font-semibold text-black shadow-lg ring-2 ring-[#c0392b] transition-transform hover:scale-105 md:bottom-6"
+    >
+      <span aria-hidden>👊</span> Ask Saitama
+    </Link>
+  );
+}
+
 function Router() {
   const user = useForgeStore((s) => s.user);
   return (
@@ -72,6 +89,14 @@ function Router() {
               <OnboardingPage />
             </Suspense>
           )
+        }
+      />
+      <Route
+        path="/saitama"
+        element={
+          <Suspense fallback={<PageFallback />}>
+            <SaitamaPage />
+          </Suspense>
         }
       />
       <Route
@@ -167,6 +192,7 @@ export function App() {
       <TooltipProvider delayDuration={300}>
         <Boot />
         <Router />
+        <SaitamaFab />
         <RewardLayer />
         <Toaster
           position="top-center"
