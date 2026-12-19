@@ -1,0 +1,17 @@
+{
+  "functions": {
+    "api/ingest.ts": {
+      "maxDuration": 60,
+      "includeFiles": "data/**"
+    },
+    "api/chat.ts": {
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
