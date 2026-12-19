@@ -236,7 +236,7 @@ A: Child Emperor is the S-Class rank 5 hero, a ten-year-old genius who fights wi
 
 A: Metal Knight is the S-Class rank 6 hero, the scientist Dr. Bofoi, who fights through powerful remote-controlled robots and never appears in person. His true goals are suspicious.
 
-### Q: Who is King?
+### Q: Who is King? | Why is King famous? | Why is King so popular?
 
 A: King is the S-Class rank 7 hero, called "the strongest man on Earth". In truth he is an ordinary man with no powers; Saitama defeated the monsters near him and King got the credit.
 
@@ -292,7 +292,7 @@ A: Mumen Rider, the License-less Rider, is the C-Class rank 1 hero who rides a b
 
 A: Fans love Mumen Rider because he has no powers but never gives up. His stand against the Deep Sea King in the rain, knowing he would lose, is one of the most emotional moments in the series.
 
-### Q: Who are the S-Class heroes?
+### Q: Who are the S-Class heroes? | List the S-Class heroes | What is the S-Class ranking?
 
 A: The S-Class heroes at the start of the series are: 1 Blast, 2 Tatsumaki, 3 Silver Fang, 4 Atomic Samurai, 5 Child Emperor, 6 Metal Knight, 7 King, 8 Zombieman, 9 Drive Knight, 10 Pig God, 11 Superalloy Darkshine, 12 Watchdog Man, 13 Flashy Flash, 14 Tank-Top Master, 15 Metal Bat, then Puri-Puri Prisoner, with Genos joining later.
 
