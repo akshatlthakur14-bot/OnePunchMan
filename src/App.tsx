@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import {
   BrowserRouter,
   Link,
@@ -16,17 +16,18 @@ import { useMotionSetting } from '@/hooks/useMotionSetting';
 import { useReconcile } from '@/hooks/useReconcile';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ErrorBoundary } from '@/components/error-boundary';
+import { lazyPage, markAppLoaded } from '@/lib/lazy';
 
-const HomePage = lazy(() => import('@/pages/home'));
-const TodayPage = lazy(() => import('@/pages/today'));
-const QuestsPage = lazy(() => import('@/pages/quests'));
-const AnalyticsPage = lazy(() => import('@/pages/analytics'));
-const CharacterPage = lazy(() => import('@/pages/character'));
-const CoachPage = lazy(() => import('@/pages/coach'));
-const ProfilePage = lazy(() => import('@/pages/profile'));
-const OnboardingPage = lazy(() => import('@/pages/onboarding'));
-const FocusPage = lazy(() => import('@/pages/focus'));
-const SaitamaPage = lazy(() => import('@/pages/saitama'));
+const HomePage = lazyPage(() => import('@/pages/home'));
+const TodayPage = lazyPage(() => import('@/pages/today'));
+const QuestsPage = lazyPage(() => import('@/pages/quests'));
+const AnalyticsPage = lazyPage(() => import('@/pages/analytics'));
+const CharacterPage = lazyPage(() => import('@/pages/character'));
+const CoachPage = lazyPage(() => import('@/pages/coach'));
+const ProfilePage = lazyPage(() => import('@/pages/profile'));
+const OnboardingPage = lazyPage(() => import('@/pages/onboarding'));
+const FocusPage = lazyPage(() => import('@/pages/focus'));
+const SaitamaPage = lazyPage(() => import('@/pages/saitama'));
 
 function PageFallback() {
   return (
@@ -49,6 +50,9 @@ function RequireUser({ children }: { children: React.ReactNode }) {
 function Boot() {
   useMotionSetting();
   useReconcile();
+  useEffect(() => {
+    markAppLoaded();
+  }, []);
   useEffect(() => {
     const onError = () =>
       toast.error(
@@ -85,27 +89,27 @@ function Router() {
           user ? (
             <Navigate to="/" replace />
           ) : (
-            <Suspense fallback={<PageFallback />}>
+            <Page>
               <OnboardingPage />
-            </Suspense>
+            </Page>
           )
         }
       />
       <Route
         path="/saitama"
         element={
-          <Suspense fallback={<PageFallback />}>
+          <Page>
             <SaitamaPage />
-          </Suspense>
+          </Page>
         }
       />
       <Route
         path="/focus/:habitId"
         element={
           <RequireUser>
-            <Suspense fallback={<PageFallback />}>
+            <Page>
               <FocusPage />
-            </Suspense>
+            </Page>
           </RequireUser>
         }
       />
