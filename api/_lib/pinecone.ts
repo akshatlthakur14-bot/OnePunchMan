@@ -3,7 +3,7 @@ const API = 'https://api.pinecone.io';
 const VERSION = '2025-04';
 
 export const INDEX_NAME = process.env.PINECONE_INDEX || 'one-punch-man';
-export const NAMESPACE = process.env.PINECONE_NAMESPACE || 'opm';
+export const NAMESPACE = process.env.PINECONE_NAMESPACE || 'qa';
 export const EMBED_MODEL = 'llama-text-embed-v2';
 
 function key(): string {
@@ -82,12 +82,10 @@ async function host(): Promise<string> {
   return info.host;
 }
 
-export interface UpsertRecord {
-  _id: string;
-  chunk_text: string;
-  title: string;
-  category: string;
-}
+export type UpsertRecord = { _id: string; chunk_text: string } & Record<
+  string,
+  string
+>;
 
 export async function upsertRecords(records: UpsertRecord[]): Promise<void> {
   const h = await host();
@@ -108,27 +106,32 @@ export async function upsertRecords(records: UpsertRecord[]): Promise<void> {
   }
 }
 
-export interface Hit {
+export interface QAHit {
   id: string;
   score: number;
-  title: string;
-  text: string;
+  question: string;
+  answer: string;
+  section: string;
 }
 
-export async function search(query: string, topK = 5): Promise<Hit[]> {
-  const h = await host();
+async function rerankedSearch(
+  h: string,
+  query: string,
+  rankField: 'questions' | 'chunk_text',
+  topN: number,
+): Promise<QAHit[]> {
   const res = await fetch(
     `https://${h}/records/namespaces/${NAMESPACE}/search`,
     {
       method: 'POST',
       headers: headers(),
       body: JSON.stringify({
-        query: { inputs: { text: query }, top_k: topK * 2 },
-        fields: ['chunk_text', 'title', 'category'],
+        query: { inputs: { text: query }, top_k: 12 },
+        fields: ['question', 'answer', 'section'],
         rerank: {
           model: 'bge-reranker-v2-m3',
-          rank_fields: ['chunk_text'],
-          top_n: topK,
+          rank_fields: [rankField],
+          top_n: topN,
         },
       }),
     },
@@ -142,14 +145,33 @@ export async function search(query: string, topK = 5): Promise<Hit[]> {
       hits: {
         _id: string;
         _score: number;
-        fields: { chunk_text: string; title: string };
+        fields: { question: string; answer: string; section: string };
       }[];
     };
   };
   return j.result.hits.map((x) => ({
     id: x._id,
     score: x._score,
-    title: x.fields.title,
-    text: x.fields.chunk_text,
+    question: x.fields.question,
+    answer: x.fields.answer,
+    section: x.fields.section,
   }));
+}
+
+/**
+ * Semantic search over the Q&A records. Candidates are re-ranked twice — against
+ * the question phrasings and against the full entry — and each keeps its best score (0-1).
+ */
+export async function searchQA(query: string, topN = 4): Promise<QAHit[]> {
+  const h = await host();
+  const [byQuestion, byEntry] = await Promise.all([
+    rerankedSearch(h, query, 'questions', topN),
+    rerankedSearch(h, query, 'chunk_text', topN),
+  ]);
+  const best = new Map<string, QAHit>();
+  for (const hit of [...byQuestion, ...byEntry]) {
+    const prev = best.get(hit.id);
+    if (!prev || hit.score > prev.score) best.set(hit.id, hit);
+  }
+  return [...best.values()].sort((a, b) => b.score - a.score).slice(0, topN);
 }
