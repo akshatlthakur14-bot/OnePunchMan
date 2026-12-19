@@ -85,5 +85,42 @@ export async function generate(
     return j.content.map((c) => c.text ?? '').join('');
   }
 
+  // Default: Pinecone Assistant (same Pinecone key, no extra LLM account needed).
+  // The retrieved CONTEXT from our own index is passed in with the question.
+  if (
+    process.env.PINECONE_API_KEY &&
+    process.env.PINECONE_ASSISTANT !== 'off'
+  ) {
+    const name = process.env.PINECONE_ASSISTANT || 'ask-saitama';
+    const host =
+      process.env.PINECONE_ASSISTANT_HOST ||
+      'https://prod-1-data.ke.pinecone.io';
+    const messages = turns.map((t, i) =>
+      i === turns.length - 1
+        ? { role: t.role, content: `${system}\n\nQUESTION: ${t.content}` }
+        : t,
+    );
+    const res = await fetch(`${host}/assistant/chat/${name}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Api-Key': process.env.PINECONE_API_KEY,
+        'X-Pinecone-API-Version': '2025-04',
+      },
+      body: JSON.stringify({ messages }),
+    });
+    if (!res.ok)
+      throw new Error(
+        `Pinecone Assistant error ${res.status}: ${await res.text()}`,
+      );
+    const j = (await res.json()) as {
+      choices?: { message?: { content?: string } }[];
+    };
+    return (j.choices?.[0]?.message?.content ?? '')
+      .replace(/\n*References:[\s\S]*$/, '')
+      .replace(/\s?\[\d+\]/g, '')
+      .trim();
+  }
+
   return null;
 }
