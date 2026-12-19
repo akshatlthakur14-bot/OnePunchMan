@@ -1,12 +1,15 @@
-import { search } from './_lib/pinecone.js';
-import { generate, type ChatTurn } from './_lib/llm.js';
+import { searchQA, type QAHit } from './_lib/pinecone.js';
 
-const SYSTEM = `You are "Ask Saitama", a One Punch Man expert chatbot.
-Answer questions about One Punch Man (characters, powers, hero ranks, arcs, anime and manga) using the CONTEXT passages retrieved from the knowledge base.
-Rules:
-- Base factual claims on the CONTEXT. If the context does not cover it, say you are not sure rather than inventing details.
-- Keep answers short and punchy (2-6 sentences) unless the user asks for more. Light Saitama-style deadpan humour is welcome.
-- If the question is unrelated to One Punch Man, politely steer back to One Punch Man.`;
+// Answers come ONLY from the Q&A knowledge base (data/opm-qa.md) stored in Pinecone.
+// No external LLM: the best-matching Q&A entry's answer is returned as written.
+
+// Re-ranker score (0-1) needed to treat a Q&A entry as a match.
+const MIN_SCORE = Number(process.env.QA_MIN_SCORE || 0.1);
+
+interface Turn {
+  role: 'user' | 'assistant';
+  content: string;
+}
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -17,47 +20,45 @@ function json(body: unknown, status = 200) {
 
 export async function POST(request: Request) {
   try {
-    const body = (await request.json()) as { messages?: ChatTurn[] };
-    const turns = (body.messages ?? [])
-      .filter(
-        (m) =>
-          (m.role === 'user' || m.role === 'assistant') &&
-          typeof m.content === 'string',
-      )
-      .slice(-10)
-      .map((m) => ({ role: m.role, content: m.content.slice(0, 2000) }));
-    const last = turns.at(-1);
-    if (!last || last.role !== 'user')
-      return json({ error: 'Send a user message.' }, 400);
+    const body = (await request.json()) as { messages?: Turn[] };
+    const userTurns = (body.messages ?? [])
+      .filter((m) => m.role === 'user' && typeof m.content === 'string')
+      .map((m) => m.content.trim().slice(0, 500))
+      .filter(Boolean);
+    const question = userTurns.at(-1);
+    if (!question) return json({ error: 'Send a user message.' }, 400);
 
-    // Use the last couple of user turns as the retrieval query so follow-ups keep context.
-    const query = turns
-      .filter((t) => t.role === 'user')
-      .slice(-2)
-      .map((t) => t.content)
-      .join('\n');
-    const hits = await search(query, 5);
-    const context = hits
-      .map((h, i) => `[${i + 1}] ${h.title}: ${h.text}`)
-      .join('\n\n');
-    const sources = hits.map((h) => ({
-      id: h.id,
-      title: h.title,
-      score: h.score,
-    }));
+    let hits: QAHit[] = await searchQA(question);
+    // Short follow-ups ("who trained him?") — retry with the previous question for context.
+    if ((hits[0]?.score ?? 0) < MIN_SCORE && userTurns.length > 1) {
+      const withContext = await searchQA(`${userTurns.at(-2)} ${question}`);
+      if ((withContext[0]?.score ?? 0) > (hits[0]?.score ?? 0))
+        hits = withContext;
+    }
 
-    const answer = await generate(`${SYSTEM}\n\nCONTEXT:\n${context}`, turns);
-    if (answer === null) {
-      // No LLM key configured: fall back to the best retrieved passage.
-      const top = hits[0];
+    const best = hits[0];
+    const related = hits
+      .filter((h) => h !== best || (best?.score ?? 0) < MIN_SCORE)
+      .slice(0, 3)
+      .map((h) => h.question);
+
+    if (!best || best.score < MIN_SCORE) {
       return json({
-        answer: top
-          ? `${top.text}\n\n(Answering straight from the knowledge base — add an LLM key for conversational answers.)`
-          : "I couldn't find anything on that in my One Punch Man notes.",
-        sources,
+        answer:
+          "That one isn't in my One Punch Man Q&A yet. Try one of these instead:",
+        matched: null,
+        related,
       });
     }
-    return json({ answer, sources });
+    return json({
+      answer: best.answer,
+      matched: {
+        question: best.question,
+        section: best.section,
+        score: best.score,
+      },
+      related,
+    });
   } catch (err) {
     console.error(err);
     return json(

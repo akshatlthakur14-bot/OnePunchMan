@@ -1,25 +1,15 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import {
   ensureIndex,
   upsertRecords,
   INDEX_NAME,
   NAMESPACE,
 } from './_lib/pinecone.js';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { parseQA } from './_lib/qa.js';
 
-interface KnowledgeChunk {
-  id: string;
-  title: string;
-  category: string;
-  text: string;
-}
-
-const KNOWLEDGE = JSON.parse(
-  readFileSync(join(process.cwd(), 'data', 'opm-knowledge.json'), 'utf8'),
-) as KnowledgeChunk[];
-
-// Creates the Pinecone index (if needed) and uploads the One Punch Man knowledge base.
-// Protected by INGEST_SECRET: call POST /api/ingest with header "x-ingest-secret: <secret>".
+// Uploads the Q&A knowledge base (data/opm-qa.md) to Pinecone.
+// Protected by INGEST_SECRET: POST /api/ingest with header "x-ingest-secret: <secret>".
 export async function POST(request: Request) {
   const secret = process.env.INGEST_SECRET;
   if (!secret || request.headers.get('x-ingest-secret') !== secret) {
@@ -28,13 +18,18 @@ export async function POST(request: Request) {
     });
   }
   try {
+    const entries = parseQA(
+      readFileSync(join(process.cwd(), 'data', 'opm-qa.md'), 'utf8'),
+    );
     await ensureIndex();
     await upsertRecords(
-      KNOWLEDGE.map((k) => ({
-        _id: k.id,
-        chunk_text: `${k.title}. ${k.text}`,
-        title: k.title,
-        category: k.category,
+      entries.map((e) => ({
+        _id: e.id,
+        chunk_text: `${e.questions}\n${e.answer}`,
+        question: e.question,
+        questions: e.questions,
+        answer: e.answer,
+        section: e.section,
       })),
     );
     return new Response(
@@ -42,7 +37,7 @@ export async function POST(request: Request) {
         ok: true,
         index: INDEX_NAME,
         namespace: NAMESPACE,
-        records: KNOWLEDGE.length,
+        records: entries.length,
       }),
       { headers: { 'Content-Type': 'application/json' } },
     );
